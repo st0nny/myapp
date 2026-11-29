@@ -1,1 +1,68 @@
-{"name":"powerHOME","short_name":"powerHOME","start_url":".","display":"standalone","background_color":"#fafaf8","theme_color":"#e8503a","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}]}
+{
+ "name": "powerHOME",
+ "short_name": "powerHOME",
+ "start_url": ".",
+ "scope": ".",
+ "display": "standalone",
+ "background_color": "#fafaf8",
+ "theme_color": "#e8503a",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "할 일 추가",
+   "short_name": "할 일",
+   "url": "./todo?new=1",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "북마크 추가",
+   "short_name": "북마크",
+   "url": "./bookmark?new=1",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "시청기록 추가",
+   "short_name": "시청기록",
+   "url": "./watched?new=1",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "share_target": {
+  "action": "./bookmark",
+  "method": "GET",
+  "params": {
+   "title": "title",
+   "text": "text",
+   "url": "url"
+  }
+ }
+}

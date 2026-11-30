@@ -530,7 +530,7 @@ function markCard(x){
 function markView(v){
  var all=items.filter(function(x){return x.kind==="mark";}),ts={};
  all.forEach(function(x){(x.tags||[]).forEach(function(t){ts[t]=1;});});
- v.appendChild(search("제목·URL·메모 검색"));
+ v.appendChild(importRow());v.appendChild(search("제목·URL·메모 검색"));
  v.appendChild(chips(["전체"].concat(Object.keys(ts)),function(){return flt.mark;},function(c){flt.mark=c;}));
  var list=all.filter(function(x){return (flt.mark==="전체"||(x.tags||[]).indexOf(flt.mark)>=0)&&hit(x.title+" "+x.url+" "+(x.note||""));});
  if(!list.length)v.appendChild($("div",{class:"empty",textContent:"저장한 북마크가 없어요"}));
@@ -885,6 +885,39 @@ function clr(el,ta){
  el.addEventListener("input",upd);upd();
  return $("div",{class:"clr"+(ta?" ta":"")},el,b);
 }
+/* bookmark import */
+function readText(file,cb){var fr=new FileReader();fr.onload=function(){var b=fr.result,t=new TextDecoder("utf-8").decode(b);if(t.indexOf("\uFFFD")>=0){try{t=new TextDecoder("euc-kr").decode(b);}catch(e){}}cb(t.replace(/^\uFEFF/,""));};fr.readAsArrayBuffer(file);}
+var MK={url:["url","link","주소","링크","href"],title:["title","제목","name","이름"],note:["note","메모","memo","excerpt","description","설명"],tags:["tags","태그","tag"],folder:["folder","폴더","collection","컬렉션"],created:["created","createdat","created_at","date","날짜","저장일","added"],cover:["cover","thumbnail","thumb","image","썸네일","이미지"]};
+function mpick(o,k){for(var i=0;i<MK[k].length;i++){var v=o[MK[k][i]];if(v!=null&&String(v).trim()!=="")return String(v).trim();}return "";}
+function importMarks(file){
+ readText(file,function(t){
+  var rows;
+  try{
+   if(/\.json$/i.test(file.name)){var j=JSON.parse(t);rows=Array.isArray(j)?j:(j.items||j.bookmarks||[]);}
+   else{var c=parseCSV(t),h=c[0].map(nk);rows=c.slice(1).map(function(r){var o={};h.forEach(function(k,i){if(k)o[k]=r[i];});return o;});}
+  }catch(e){toast("파일을 읽지 못했어요");return;}
+  var have={};items.forEach(function(x){if(x.kind==="mark")have[x.url]=1;});
+  var out=[],dup=0,bad=0,now=Date.now();
+  rows.forEach(function(r0,i){
+   var r={};Object.keys(r0).forEach(function(k){r[nk(k)]=r0[k];});
+   var u=mpick(r,"url");
+   if(!/^https?:\/\//i.test(u)){if(u||mpick(r,"title"))bad++;return;}
+   if(have[u]){dup++;return;}have[u]=1;
+   var host=u;try{host=new URL(u).hostname.replace(/^www\./,"");}catch(e){}
+   var fo=mpick(r,"folder"),tg=mpick(r,"tags").split(/[,;]+/).map(function(s){return s.trim().replace(/^#/,"");}).filter(Boolean);
+   if(fo&&!/^(unsorted|미분류)$/i.test(fo)&&tg.indexOf(fo)<0)tg.unshift(fo);
+   var cr=Date.parse(mpick(r,"created")),cv=mpick(r,"cover");
+   out.push({id:nid()+i,kind:"mark",url:u,title:mpick(r,"title")||host,tags:tg,note:mpick(r,"note"),thumb:/^https?:\/\//i.test(cv)?cv:"",created:isNaN(cr)?now-i:cr});
+  });
+  if(!out.length){toast("가져올 새 북마크가 없어요 (중복 "+dup+"개)");return;}
+  saveMany(out);toast(out.length+"개 가져왔어요"+(dup?" (중복 "+dup+"개 제외)":"")+(bad?" (주소 없음 "+bad+"개 제외)":""));
+ });
+}
+function importRow(){
+ var f=$("input",{type:"file",accept:".csv,.json,text/csv,application/json",style:"display:none",onchange:function(){if(this.files[0])importMarks(this.files[0]);this.value="";}});
+ return $("div",{class:"row",style:"justify-content:flex-end;margin-bottom:8px"},btn("📥 북마크 가져오기 (CSV/JSON)",function(){f.click();}),f);
+}
+
 function fire(x){var t="⏰ "+x.text,o={body:x.memo||x.time};if(swr&&swr.showNotification)swr.showNotification(t,o);else new Notification(t,o);}
 function notifyCheck(){
  if(localStorage.getItem("pushOn"))return;

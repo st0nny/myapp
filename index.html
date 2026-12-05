@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>(function(){var p=location.pathname.replace(/\/(todo|watched|bookmark)(\/[^\/]*)?\/?$/,"/").replace(/(index|404)\.html$/,"");document.write('<base href="'+location.origin+p+'">');})();</script>
+<script>(function(){var p=location.pathname.replace(/\/(todo|watched|bookmark|military|quotes|days)(\/[^\/]*)?\/?$/,"/").replace(/(index|404)\.html$/,"");document.write('<base href="'+location.origin+p+'">');})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>powerHOME</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -555,6 +555,179 @@ input.cp{flex:none;width:48px;height:44px;min-width:48px;padding:2px;border:1px 
   background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;
   font-size:13.5px;font-weight:600;z-index:200;white-space:nowrap;box-shadow:var(--sh-lg);
 }
+
+/* === V5 Additions: Tab Animations, Range Pills, Poster Overlay, Military / Quotes / Days === */
+.v-inner{display:block}
+body.cal-lock .v-inner{display:flex;flex-direction:column;flex:1;min-height:0}
+.bbar-pill{position:relative}
+.bbar-pill .tab-ind{
+  position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:99px;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(240,245,255,.78) 100%);
+  box-shadow:0 2px 10px rgba(49,130,246,.16),inset 0 1px 1px rgba(255,255,255,1);
+  transition:left .28s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1);
+}
+.bbar-btn{position:relative;z-index:1;transition:color .22s ease,transform .15s ease}
+.bbar-btn:active{transform:scale(.95)}
+.bbar-btn.on{background:transparent !important;box-shadow:none !important}
+:root[data-theme="dark"] .bbar-pill .tab-ind{
+  background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.1) 100%);
+  box-shadow:0 2px 12px rgba(0,0,0,.28),inset 0 1px 1px rgba(255,255,255,.28);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .bbar-pill .tab-ind{
+    background:linear-gradient(180deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,.1) 100%);
+    box-shadow:0 2px 12px rgba(0,0,0,.28),inset 0 1px 1px rgba(255,255,255,.28);
+  }
+}
+.tb2{position:relative}
+.tb2 .tab-ind{
+  position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:10px;pointer-events:none;z-index:0;
+  background:var(--card);box-shadow:var(--sh);
+  transition:left .26s cubic-bezier(.22,1,.36,1),width .26s cubic-bezier(.22,1,.36,1);
+}
+.tb2 button{position:relative;z-index:1;transition:color .2s ease}
+.tb2 button.on{background:transparent !important;box-shadow:none !important}
+.tab-anim{animation:tabFadeIn .22s cubic-bezier(.16,1,.3,1)}
+@keyframes tabFadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.bbar-pill .tab-ind,.tb2 .tab-ind{transition:none}.tab-anim{animation:none}}
+
+/* Watched Detail Poster Overlay */
+.wd-poster-wrap{position:relative;width:88px;height:128px;flex:none}
+.wd-poster-wrap .wd-poster{width:100%;height:100%}
+
+/* Todo Range Calendar */
+.cal-todo-wrap{display:flex;flex-direction:column;gap:4px}
+body.cal-lock .cal-todo-wrap{flex:1;min-height:0}
+.cal-dwh{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-wk{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+body.cal-lock .cal-wk{flex:1;min-height:0}
+.cal-wk .day{min-height:80px;justify-content:flex-start}
+body.cal-lock .cal-wk .day{min-height:0;height:100%}
+.cal-spans{
+  position:absolute;left:0;right:0;top:24px;
+  display:grid;grid-template-columns:repeat(7,1fr);column-gap:3px;row-gap:2px;
+  pointer-events:none;z-index:3;padding:0 1px;
+}
+.cal-spans .pill.span{
+  pointer-events:auto;cursor:pointer;height:16px;line-height:16px;padding:0 5px;
+  font-size:var(--fc);border-radius:0;box-sizing:border-box;
+  margin-left:-2px;margin-right:-2px;
+}
+.cal-spans .pill.span.sl{border-top-left-radius:4px;border-bottom-left-radius:4px;margin-left:1px}
+.cal-spans .pill.span.sr{border-top-right-radius:4px;border-bottom-right-radius:4px;margin-right:1px}
+.tbadge.rng{background:rgba(49,130,246,.12);color:var(--ac)}
+.date-hd{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.rng-btn{padding:3px 9px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--sub);font-size:11px;font-weight:700;cursor:pointer;transition:all .15s}
+.rng-btn.on{background:var(--ac);color:#fff;border-color:transparent}
+
+/* Home 6-tile grid & widgets */
+.hgrid{grid-template-columns:repeat(3,1fr) !important;gap:8px !important}
+.htile{padding:11px 6px !important;gap:6px !important}
+.hwid{
+  background:var(--card);border:1px solid var(--bd);border-radius:18px;
+  padding:12px 14px;box-shadow:var(--sh);margin-bottom:12px;
+}
+.hwid-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.hwid-t{font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px}
+.hd-strip{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.hd-strip::-webkit-scrollbar{display:none}
+.hd-chip{
+  flex:none;min-width:118px;padding:9px 11px;border-radius:14px;
+  background:var(--gy);border:1px solid var(--bd);cursor:pointer;
+  display:flex;flex-direction:column;gap:3px;
+}
+.hd-chip .hdc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.hd-chip .hdc-d{font-size:14px;font-weight:900}
+.hd-chip .hdc-t{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+
+/* Military Service */
+.mil-hero{
+  background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(16,185,129,.06));
+  border:1px solid rgba(34,197,94,.28);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:var(--sh);
+}
+.mil-rank-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.mil-rank{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:rgba(16,185,129,.18);color:#10b981;font-size:12px;font-weight:800}
+.mil-dday{font-size:20px;font-weight:900;color:var(--tx);letter-spacing:-.5px}
+.mil-pct{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.8px;color:#10b981;margin:4px 0 8px}
+.mil-bar{height:10px;border-radius:99px;background:var(--gy);overflow:hidden;margin-bottom:8px}
+.mil-bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#10b981,#34d399);transition:width .3s ease}
+.mil-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);font-weight:600}
+.mil-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mil-stat{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;box-shadow:var(--sh)}
+.mil-stat .ms-l{font-size:11.5px;color:var(--sub);font-weight:600;margin-bottom:4px}
+.mil-stat .ms-v{font-size:18px;font-weight:900}
+.mil-stat .ms-s{font-size:11px;color:var(--sub);margin-top:2px}
+.mil-tl{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+.mil-tl::-webkit-scrollbar{display:none}
+.mil-step{flex:1;min-width:68px;padding:9px 8px;border-radius:14px;background:var(--card);border:1px solid var(--bd);text-align:center}
+.mil-step.cur{border-color:#10b981;background:rgba(16,185,129,.1)}
+.mil-step.past{opacity:.6}
+.mil-step .st-n{font-size:12px;font-weight:800}
+.mil-step .st-d{font-size:10.5px;color:var(--sub);margin-top:2px}
+.mil-step .st-dd{font-size:11px;font-weight:800;color:#10b981;margin-top:3px}
+
+/* Military Routine / Schedule */
+.mil-now{
+  background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--sh);
+}
+.mil-now-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.mil-now-t{font-size:16px;font-weight:900}
+.mil-now-clk{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ac)}
+.mil-now-bar{height:8px;border-radius:99px;background:var(--gy);overflow:hidden;margin:8px 0 6px}
+.mil-now-bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac),#60a5fa);transition:width .5s linear}
+.mil-cols{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.mil-col{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:10px;box-shadow:var(--sh);min-width:0}
+.mil-col.active-day{border-color:var(--ac)}
+.mil-col-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+.mil-col-hd b{font-size:13px}
+.mil-slot{
+  position:relative;padding:8px 9px;border-radius:11px;background:var(--gy);margin-bottom:6px;cursor:pointer;
+  border:1.5px solid transparent;overflow:hidden;
+}
+.mil-slot:last-child{margin-bottom:0}
+.mil-slot.now{border-color:var(--ac);background:rgba(49,130,246,.1)}
+.mil-slot-prog{position:absolute;left:0;top:0;bottom:0;background:rgba(49,130,246,.16);pointer-events:none;transition:width .5s linear}
+.mil-slot-c{position:relative;z-index:1}
+.mil-slot-tm{font-size:10.5px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.mil-slot-nm{font-size:12.5px;font-weight:800;margin-top:2px;word-break:break-word}
+.mil-slot-al{display:inline-block;margin-top:3px;font-size:10px;font-weight:700;padding:1px 6px;border-radius:99px;background:rgba(245,158,11,.18);color:#d97706}
+.mil-vac-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:var(--card);border:1px solid var(--bd);margin-bottom:8px;cursor:pointer;box-shadow:var(--sh)}
+.mil-vac-badge{min-width:48px;text-align:center;padding:5px 7px;border-radius:10px;font-size:12.5px;font-weight:900}
+.mil-vac-badge.earn{background:rgba(16,185,129,.15);color:#10b981}
+.mil-vac-badge.use{background:rgba(239,68,68,.14);color:#ef4444}
+
+/* Quotes Service */
+.q-shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.q-book{cursor:pointer;display:flex;flex-direction:column;gap:5px}
+.q-cover{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--gy);border:1px solid var(--bd);box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-size:12px;font-weight:700;color:var(--sub)}
+.q-cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.q-cnt{position:absolute;right:6px;bottom:6px;background:rgba(15,23,42,.78);color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px;backdrop-filter:blur(4px)}
+.q-bt{font-size:12.5px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.q-card{
+  background:var(--card);border:1px solid var(--bd);border-left:3.5px solid #8b5cf6;
+  border-radius:14px;padding:13px 14px;margin-bottom:10px;cursor:pointer;box-shadow:var(--sh);
+}
+.q-txt{font-size:14.5px;line-height:1.6;font-weight:600;white-space:pre-wrap;word-break:break-word}
+.q-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:11.5px;color:var(--sub);font-weight:600}
+.q-memo{margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd);font-size:12.5px;color:var(--sub);line-height:1.5;white-space:pre-wrap}
+
+/* Days Service */
+.dd-card{
+  display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:18px;
+  background:var(--card);border:1px solid var(--bd);margin-bottom:10px;cursor:pointer;box-shadow:var(--sh);
+  position:relative;overflow:hidden;
+}
+.dd-bar{position:absolute;left:0;top:0;bottom:0;width:4.5px}
+.dd-ico{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+.dd-mid{flex:1;min-width:0}
+.dd-title{font-size:15px;font-weight:800;display:flex;align-items:center;gap:5px}
+.dd-sub{font-size:12px;color:var(--sub);margin-top:2px;font-weight:600}
+.dd-val{text-align:right;flex:none}
+.dd-big{font-size:21px;font-weight:900;letter-spacing:-.5px}
+.dd-tag{font-size:10.5px;color:var(--sub);font-weight:600;margin-top:1px}
+.dd-an-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--bd);margin-bottom:7px}
+.dd-an-row.past{opacity:.52}
+
 </style>
 </head>
 <body>
@@ -611,8 +784,12 @@ function init(){
 }
 
 /* ui */
-var NAMES={media:"watched",mark:"bookmark",todo:"todo"},COLORS=["#c8304a","#f5a800","#1ec84b","#2b7de9","#7c4dff","#ff7fa0","#7b6f8c"];
+var NAMES={media:"watched",mark:"bookmark",todo:"todo",military:"military",quotes:"quotes",days:"days"},COLORS=["#c8304a","#f5a800","#1ec84b","#2b7de9","#7c4dff","#ff7fa0","#7b6f8c"];
 var page="home",stack=[],tv="할 일",tcol={},lastLen=0;
+var milTab="홈",milSelSched=null,milDayMode="auto",milVacFilter="전체",milTimer=null;
+var qtTab="책장",qBook=null;
+var ddTab="디데이",ddSort="고정 우선";
+var prevTabRects={},lastRouteKey="";
 var cur={media:{y:new Date().getFullYear(),m:new Date().getMonth()},todo:{y:new Date().getFullYear(),m:new Date().getMonth()}};
 var ms={view:"캘린더",tab:"평가한",grp:"전체",sort:"최근에 담은 순"};
 var SORTS={"최근에 담은 순":function(a,b){return (b.created||0)-(a.created||0);},"별점 높은 순":function(a,b){return (b.rating||0)-(a.rating||0);},"가나다순":function(a,b){return a.title.localeCompare(b.title,"ko");},"최근 본 순":function(a,b){var la=mdates(a).sort().pop()||"",lb=mdates(b).sort().pop()||"";return lb.localeCompare(la);}};
@@ -660,7 +837,10 @@ function colorOf(x){var t=tagOf(x);return tcol[t]||(x.tag?hashC(t):(x.color||COL
 function saveTag(name,color){save({id:"tag_"+name.replace(/[\/\s]/g,"_"),kind:"tag",name:name,color:color,created:Date.now()});}
 function dlabel(d){var t=new Date(d+"T00:00:00");return (t.getMonth()+1)+"월 "+t.getDate()+"일 "+"일월화수목금토".charAt(t.getDay())+"요일";}
 function cloneT(x,d){return Object.assign({},x,{id:nid(),due:d,status:"todo",done:false,notified:false,sent:[],created:Date.now(),subs:(x.subs||[]).map(function(s){return {t:s.t,done:false,p:0};})});}
-function moveT(ids,d){saveMany(items.filter(function(x){return ids.indexOf(x.id)>=0;}).map(function(x){return Object.assign({},x,{due:d,notified:false,sent:[]});}));}
+function addDaysStr(ds,n){var p=ds.split("-"),dt=new Date(+p[0],+p[1]-1,+p[2]+n);return ymd(dt.getFullYear(),dt.getMonth(),dt.getDate());}
+function diffDaysStr(a,b){var pa=a.split("-"),pb=b.split("-");return Math.round((new Date(+pb[0],+pb[1]-1,+pb[2])-new Date(+pa[0],+pa[1]-1,+pa[2]))/86400000);}
+function todoOnDate(x,d){if(!x||x.kind!=="todo"||!x.due)return false;if(x.end&&x.end>=x.due)return d>=x.due&&d<=x.end;return x.due===d;}
+function moveT(ids,d){saveMany(items.filter(function(x){return ids.indexOf(x.id)>=0;}).map(function(x){var nEnd="";if(x.end&&x.due&&x.end>x.due&&d){nEnd=addDaysStr(d,diffDaysStr(x.due,x.end));}return Object.assign({},x,{due:d,end:nEnd,notified:false,sent:[]});}));}
 function fetchThumb(u){
  return fetch("https://api.microlink.io/?url="+encodeURIComponent(u)).then(function(r){return r.json();}).then(function(j){return (j&&j.data&&j.data.image&&j.data.image.url)||"";}).catch(function(){return "";}).then(function(t){
   if(t)return t;
@@ -674,6 +854,7 @@ function fetchThumb(u){
 var bmTimer=null;
 function render(){
  if(bmTimer){clearInterval(bmTimer);bmTimer=null;}
+ if(milTimer){clearInterval(milTimer);milTimer=null;}
  tcol={};items.forEach(function(x){if(x.kind==="tag")tcol[x.name]=x.color;});
  var isCalLock=user&&(page==="todo"&&tv==="할 일");
  document.body.classList.toggle("cal-lock",!!isCalLock);
@@ -700,7 +881,12 @@ function render(){
  }}}));
  hd.appendChild(st);
  stack=stack.filter(function(m){return !m.id||items.some(function(x){return x.id===m.id;});});
- (page==="home"?homeView:page==="media"?mediaView:page==="mark"?markView:todoView)(root);
+ var viewFn=page==="home"?homeView:page==="media"?mediaView:page==="mark"?markView:page==="military"?militaryView:page==="quotes"?quotesView:page==="days"?daysView:todoView;
+ var rKey=page+"|"+(page==="todo"?tv:page==="media"?ms.view+"/"+ms.tab:page==="mark"?bt+"/"+(bf||""):page==="military"?milTab:page==="quotes"?qtTab+"/"+(qBook||""):page==="days"?ddTab:"");
+ var contentWrap=$("div",{class:"v-inner"+(lastRouteKey&&lastRouteKey!==rKey?" tab-anim":"")});
+ lastRouteKey=rKey;
+ viewFn(contentWrap);
+ root.appendChild(contentWrap);
  syncUrl();
  if(page!=="home"){
   var bIcons={
@@ -709,25 +895,43 @@ function render(){
    "보관함":'<path d="M21 8v13H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/>',
    "서랍":'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
    "검색":'<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
-   "설정":'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>'
+   "설정":'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+   "홈":'<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>',
+   "휴가":'<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>',
+   "일과":'<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+   "책장":'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>',
+   "디데이":'<rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 15l2 2 4-4"/>',
+   "기념일":'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
   };
   var bConf=page==="media"
    ?{list:["캘린더","보관함","설정"],get:function(){return ms.view;},set:function(c){ms.view=c;}}
    :page==="mark"
    ?{list:["서랍","검색","설정"],get:function(){return bt;},set:function(c){bt=c;q="";bf=null;}}
+   :page==="military"
+   ?{list:["홈","휴가","일과","설정"],get:function(){return milTab;},set:function(c){milTab=c;if(c==="일과"){var p=getPinnedSched();if(p)milSelSched=p.id;}}}
+   :page==="quotes"
+   ?{list:["책장","검색","설정"],get:function(){return qtTab;},set:function(c){qtTab=c;q="";if(c==="책장")qBook=null;}}
+   :page==="days"
+   ?{list:["디데이","기념일","설정"],get:function(){return ddTab;},set:function(c){ddTab=c;}}
    :{list:["할 일","보관함","검색","설정"],get:function(){return tv;},set:function(c){tv=c;q="";}};
-  var pill=$("div",{class:"bbar-pill"});
+  var pill=$("div",{class:"bbar-pill","data-tabkey":"bbar:"+page});
+  pill.appendChild($("span",{class:"tab-ind"}));
   bConf.list.forEach(function(c){
    pill.appendChild($("button",{type:"button",class:"bbar-btn"+(bConf.get()===c?" on":""),on:{click:function(){bConf.set(c);render();}}},
     $("span",{innerHTML:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(bIcons[c]||"")+'</svg>'}),
     $("span",{textContent:c})));
   });
-  var showFab=!(page==="todo"&&(tv==="설정"||tv==="검색"))&&!(page==="media"&&ms.view==="설정")&&!(page==="mark"&&bt==="설정");
-  var fabEl=showFab?$("button",{type:"button",class:"bbar-fab",textContent:"+",title:"추가",on:{click:function(){
-   if(page==="media")push({t:"pick"});else if(page==="mark")push({t:"form",k:"mark",id:null,folder:(bt==="서랍"&&bf&&bf!=="__none")?bf:""});
-   else push({t:"form",k:"todo",id:null,date:tv==="보관함"?"":(sel.todo||today())});}}}):null;
+  var fabEl=$("button",{type:"button",class:"bbar-fab",textContent:"+",title:"추가",on:{click:function(){
+   if(page==="media")push({t:"pick"});
+   else if(page==="mark")push({t:"form",k:"mark",id:null,folder:(bt==="서랍"&&bf&&bf!=="__none")?bf:""});
+   else if(page==="military")push({t:"milpick"});
+   else if(page==="quotes")push({t:"qpick"});
+   else if(page==="days")push({t:"form",k:"dday",id:null});
+   else push({t:"form",k:"todo",id:null,date:tv==="보관함"?"":(sel.todo||today())});
+  }}});
   root.appendChild($("nav",{class:"bbar-dock"},pill,fabEl));
  }
+ animateTabIndicators();
  stack.forEach(function(m,i){var o=sheetEl(m,i,i===stack.length-1);if(i>=lastLen&&!m._shown){o.firstChild.className+=" anim";m._shown=true;}document.body.appendChild(o);});
  lastLen=stack.length;
  document.querySelectorAll(".sheet").forEach(function(s,i){if(stack[i]&&!stack[i].min&&!stack[i].h)stack[i].min=s.offsetHeight;});
@@ -739,9 +943,9 @@ function render(){
 function sheetEl(m,i,top){
  if(m.t==="form"&&m._ov)return m._ov;
  var it=m.id?items.filter(function(x){return x.id===m.id;})[0]:null,body;
- switch(m.t){case "day":body=daySheet(m);break;case "dmenu":body=dmenuSheet(m);break;case "item":body=itemSheet(m);break;case "date":body=dateSheet(m);break;case "multi":body=multiSheet(m);break;case "subs":body=subsSheet(m);break;case "memo":body=memoSheet(m);break;case "pick":body=pickSheet(m);break;case "mmenu":body=markMenu(m);break;case "wday":body=wdaySheet(m);break;case "tagedit":body=tagSheet(m);break;case "alerts":body=alertsSheet(m);break;case "pct":body=pctSheet(m);break;case "calc":body=calcSheet(m);break;case "wxloc":body=wxlocSheet(m);break;case "view":body=mediaCard(it);break;
-  default:body=m.k==="media"?mediaForm(it,m):m.k==="mark"?markForm(it,m):m.k==="folder"?folderForm(it):todoForm(it,m);}
- var sh=$("div",{class:"sheet"+(m.t==="pick"?" mini":"")+(m.t==="memo"?" memo":"")}),grab=$("div",{class:"grab"});
+ switch(m.t){case "day":body=daySheet(m);break;case "dmenu":body=dmenuSheet(m);break;case "item":body=itemSheet(m);break;case "date":body=dateSheet(m);break;case "multi":body=multiSheet(m);break;case "subs":body=subsSheet(m);break;case "memo":body=memoSheet(m);break;case "pick":body=pickSheet(m);break;case "mmenu":body=markMenu(m);break;case "wday":body=wdaySheet(m);break;case "tagedit":body=tagSheet(m);break;case "alerts":body=alertsSheet(m);break;case "pct":body=pctSheet(m);break;case "calc":body=calcSheet(m);break;case "wxloc":body=wxlocSheet(m);break;case "view":body=mediaCard(it);break;case "milpick":body=milPickSheet(m);break;case "milslot":body=milSlotSheet(m);break;case "miltyp":body=milTypeSheet(m);break;case "milday":body=milDaySheet(m);break;case "qpick":body=qPickSheet(m);break;case "ddview":body=ddayViewSheet(it);break;
+  default:body=m.k==="media"?mediaForm(it,m):m.k==="mark"?markForm(it,m):m.k==="folder"?folderForm(it):m.k==="milvac"?milVacForm(it,m):m.k==="quote"?quoteForm(it,m):m.k==="dday"?ddayForm(it,m):todoForm(it,m);}
+ var sh=$("div",{class:"sheet"+((m.t==="pick"||m.t==="milpick"||m.t==="qpick")?" mini":"")+(m.t==="memo"?" memo":"")}),grab=$("div",{class:"grab"});
  if(m.h)sh.style.height=m.h+"px";
  grab.addEventListener("pointerdown",function(e){
   e.preventDefault();
@@ -775,24 +979,35 @@ function homeView(v){
   hero.appendChild(weatherStrip());
   body.appendChild(hero);
 
-  /* Row 2: 3 Compact Service Launchers (no counts) */
+  /* Row 2: 6 Compact Service Launchers */
   var g=$("div",{class:"hgrid"});
   [
    ["media","watched","rgba(245,158,11,.14)","#f59e0b",'<rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/>'],
    ["mark","bookmark","rgba(49,130,246,.14)","#3182f6",'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'],
-   ["todo","todo","rgba(0,184,124,.14)","#00b87c",'<polyline points="20 6 9 17 4 12"/>']
+   ["todo","todo","rgba(0,184,124,.14)","#00b87c",'<polyline points="20 6 9 17 4 12"/>'],
+   ["military","military","rgba(16,185,129,.14)","#10b981",'<path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><polyline points="9 12 11 14 15 10"/>'],
+   ["quotes","quotes","rgba(139,92,246,.14)","#8b5cf6",'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'],
+   ["days","days","rgba(236,72,153,.14)","#ec4899",'<rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>']
   ].forEach(function(b){
-   g.appendChild($("button",{class:"htile",on:{click:function(){page=b[0];q="";render();}}},
+   g.appendChild($("button",{class:"htile",on:{click:function(){page=b[0];q="";if(b[0]==="military"){var p=getPinnedSched();if(p)milSelSched=p.id;}render();}}},
     $("span",{class:"e",style:"background:"+b[2]+";color:"+b[3],innerHTML:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'+b[4]+'</svg>'}),
     $("span",{class:"l",textContent:b[1]})));
   });
   body.appendChild(g);
 
+  /* Home Widget: Military Pinned Schedule & Service Rate */
+  var mw=homeMilitaryWidget();
+  if(mw)body.appendChild(mw);
+
+  /* Home Widget: Pinned D-Days */
+  var dw=homeDaysWidget();
+  if(dw)body.appendChild(dw);
+
   /* Row 3: 2-Column Grid -> Left: Today Todo | Right: Watching Now */
   var pair=$("div",{class:"hpair"});
 
   /* Left: Today Todo */
-  var tds=items.filter(function(x){return x.kind==="todo"&&x.due===today();}).sort(function(a,b){
+  var tds=items.filter(function(x){return todoOnDate(x,today());}).sort(function(a,b){
    var da=tst(a)==="done"?1:0,db=tst(b)==="done"?1:0;if(da!==db)return da-db;return tkey(a).localeCompare(tkey(b));
   });
   var doneN=tds.filter(function(x){return tst(x)==="done";}).length,pctN=tds.length?Math.round(doneN/tds.length*100):0;
@@ -963,12 +1178,15 @@ function mediaCard(x){
  var w=$("div",null,
   /* Hero Block */
   $("div",{class:"wd-hero"},
-   x.poster?$("img",{class:"wd-poster",src:x.poster,alt:""}):$("div",{class:"wd-poster",textContent:"🎬"}),
+   $("div",{class:"wd-poster-wrap"},
+    x.poster?$("img",{class:"wd-poster",src:x.poster,alt:""}):$("div",{class:"wd-poster",textContent:"🎬"}),
+    x.status==="보는 중"&&pp!==null?pctPill(pp,"#f5a623","sm gi-pct"):null
+   ),
    $("div",{class:"wd-info"},
     $("div",{class:"wd-title",textContent:x.title}),
     $("div",{class:"wd-tags"},$("span",{class:"badge "+cls,textContent:x.status}),$("span",{class:"wd-type",textContent:x.mtype})),
     x.rating?$("div",{class:"wd-rate"},stars(x.rating),$("span",{class:"wd-score",textContent:x.rating.toFixed(1)})):null,
-    x.status==="보는 중"&&(x.progress||pp!==null)?$("div",{class:"prog",style:"margin:2px 0 0"},x.progress?"▶ "+x.progress+" ":"▶ ",pp!==null?pctPill(pp,"#f5a623","sm"):null):null,
+    x.status==="보는 중"&&x.progress?$("div",{class:"prog",style:"margin:2px 0 0"},"▶ "+x.progress):null,
     qAct?$("div",{style:"margin-top:4px"},qAct):null
    )
   )
@@ -1027,7 +1245,7 @@ function mediaForm(x,m){
  var rlogs=x?mediaRlogs(x).map(function(r){return {d:r.d||"",n:r.n||""};}):[];
  var plan=(e.plan||[]).slice();
 
- var title=$("input",{placeholder:"작품 제목",required:true,value:e.title||""}),type=opts($("select",{style:"flex:none;width:82px"}),MTYPE,e.mtype);
+ var title=$("input",{placeholder:"작품 제목",required:true,value:e.title||""}),type=opts($("select",{style:"flex:none;width:82px"}),MTYPE,e.mtype||(m&&m.mtype));
  var pct=$("input",{type:"number",min:0,max:100,placeholder:"%",value:e.pct!=null?e.pct:"",style:"width:64px;flex:none"});
  var rv=$("textarea",{placeholder:"한줄평 / 감상 (선택)",value:e.review||""});
  var pf=$("input",{type:"file",accept:"image/*",style:"display:none",onchange:function(){if(this.files[0])setP(this.files[0]);}});
@@ -1223,14 +1441,16 @@ function markView(v){
 }
 /* todo */
 function todoTimeBadge(x){
- if(!x.time)return null;
+ var hasRng=x.due&&x.end&&x.end>x.due;
+ if(!x.time&&!hasRng)return null;
  var al=x.alerts===undefined?[0]:(x.alerts||[]);
  var clkSvg='<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>';
  var bellSvg='<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>';
  var alTxt=al.length===1?(al[0]===0?"정시":alertLabel(al[0])):al.length>1?("알림 "+al.length):"";
  return $("div",{class:"tmeta"},
-  $("span",{class:"tbadge"},$("span",{innerHTML:clkSvg}),$("span",{textContent:x.time})),
-  al.length?$("span",{class:"tbadge al"},$("span",{innerHTML:bellSvg}),$("span",{textContent:alTxt})):null
+  hasRng?$("span",{class:"tbadge rng",textContent:x.due.slice(5).replace("-",".")+" ~ "+x.end.slice(5).replace("-",".")}):null,
+  x.time?$("span",{class:"tbadge"},$("span",{innerHTML:clkSvg}),$("span",{textContent:x.time})):null,
+  x.time&&al.length?$("span",{class:"tbadge al"},$("span",{innerHTML:bellSvg}),$("span",{textContent:alTxt})):null
  );
 }
 function todoRow(x,m){
@@ -1262,7 +1482,7 @@ function tagBlocks(list,m,date){
  return f;
 }
 function daySheet(m){
- var d=m.date,list=items.filter(function(x){return x.kind==="todo"&&x.due===d;}).sort(function(a,b){return tkey(a).localeCompare(tkey(b));});
+ var d=m.date,list=items.filter(function(x){return todoOnDate(x,d);}).sort(function(a,b){return tkey(a).localeCompare(tkey(b));});
  m.picked=m.picked||{};
  var w=$("div",null,$("div",{class:"dh"},$("div",{class:"blob",textContent:String(list.length)}),$("div",{class:"dt",textContent:dlabel(d)}),ib("plus","추가",function(){m.add={tag:"기본"};focusQ=true;render();})));
  if(!list.length)w.appendChild($("div",{class:"empty",textContent:"등록된 할 일이 없어요"}));
@@ -1284,7 +1504,7 @@ function dmenuSheet(m){
  optsList.forEach(function(o){w.appendChild($("div",{class:"opt",on:{click:function(){m.ch=o[0];render();}}},icon(o[2],o[3]),$("span",{class:"ol"+(o[0]==="del"?" red":""),textContent:o[1]}),$("span",{class:"rd"+(m.ch===o[0]?" on":"")})));});
  w.appendChild($("div",{class:"row",style:"margin-top:14px;flex-wrap:nowrap"},btn("취소",pop,"gbtn"),$("button",{type:"button",class:"gbtn ok"+(m.ch?"":" off"),textContent:"확인",on:{click:function(){
   var c=m.ch;if(!c)return;
-  var all=items.filter(function(x){return x.kind==="todo"&&x.due===d;}),ids=all.filter(function(x){return tst(x)!=="done";}).map(function(x){return x.id;});
+  var all=items.filter(function(x){return todoOnDate(x,d);}),ids=all.filter(function(x){return tst(x)!=="done";}).map(function(x){return x.id;});
   stack.pop();
   if(c==="today")moveT(ids,today());
   else if(c==="tomorrow"){moveT(ids,tomorrow());toast("미완료 할 일을 내일로 이동했어요");}
@@ -1364,16 +1584,43 @@ function memoSheet(m){
 }
 function todoForm(x,m){
  var e=x||{},t0=e.tag||(m&&m.tag)||"",box=x?!e.due:!!(m&&m.date==="");
+ var isRange=!!(e.due&&e.end&&e.end>e.due);
  var text=$("input",{placeholder:"할일을 입력하세요",required:true,value:e.text||""}),tag=$("input",{placeholder:"태그 (예: task, 운동)",value:t0}),
-  
-  due=$("input",{type:"date",value:x?(e.due||""):((m&&m.date)||"")}),time=$("input",{type:"time",value:e.time||""});
- 
+  due=$("input",{type:"date",value:x?(e.due||""):((m&&m.date)||"")}),
+  endInp=$("input",{type:"date",value:e.end||""}),
+  time=$("input",{type:"time",value:e.time||""});
+ var dateBox=$("div");
+ var drawDate=function(){
+  dateBox.textContent="";
+  if(box)return;
+  var rBtn=$("button",{type:"button",class:"rng-btn"+(isRange?" on":""),textContent:isRange?"기간 ✓":"기간",on:{click:function(){
+   isRange=!isRange;
+   if(isRange&&due.value&&(!endInp.value||endInp.value<due.value))endInp.value=addDaysStr(due.value,1);
+   drawDate();
+  }}});
+  if(!isRange){
+   dateBox.appendChild($("div",{class:"fld"},
+    $("div",{class:"date-hd"},$("span",{textContent:"날짜"}),rBtn),
+    due));
+  }else{
+   dateBox.appendChild($("div",{class:"fld"},
+    $("div",{class:"date-hd"},$("span",{textContent:"기간 (시작일 ~ 종료일)"}),rBtn),
+    $("div",{class:"row",style:"flex-wrap:nowrap;gap:6px"},
+     $("div",{class:"fld"},$("span",{textContent:"시작일"}),due),
+     $("div",{class:"fld"},$("span",{textContent:"종료일"}),endInp))));
+  }
+ };
+ drawDate();
  return $("form",{class:"card",on:{submit:function(ev){ev.preventDefault();
-  var tg=tag.value.trim(),o=Object.assign({status:"todo",done:false,memo:""},e,{id:e.id||nid(),kind:"todo",text:text.value.trim(),tag:tg,due:box?"":due.value,time:box?"":time.value,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,created:e.created||Date.now()});
+  var tg=tag.value.trim();
+  var dVal=box?"":due.value;
+  var eVal=(!box&&isRange&&dVal&&endInp.value&&endInp.value>=dVal)?endInp.value:"";
+  if(eVal===dVal)eVal="";
+  var o=Object.assign({status:"todo",done:false,memo:""},e,{id:e.id||nid(),kind:"todo",text:text.value.trim(),tag:tg,due:dVal,end:eVal,time:box?"":time.value,tz:Intl.DateTimeFormat().resolvedOptions().timeZone,created:e.created||Date.now()});
   if(e.due!==o.due||e.time!==o.time){o.notified=false;o.sent=[];}if(!x)o.alerts=[];
   if(tg&&!tcol[tg])saveTag(tg,hashC(tg));
   finish(o);}}},
-  clr(text),clr(tag),box?null:fld("날짜",due),box?null:fld("시간",time),fbtns(x?"저장":"추가"));
+  clr(text),clr(tag),dateBox,box?null:fld("시간",time),fbtns(x?"저장":"추가"));
 }
 function pmsg(t){var e=document.getElementById("pushmsg");if(e)e.textContent=t;}
 async function enablePush(){
@@ -1407,12 +1654,15 @@ function todoView(v){
  if(tv==="검색"){todoSearch(v);return;}
  if(tv==="설정"){pushSettings(v);return;}
  if(tv==="할 일"){
-  var ev={};items.forEach(function(x){if(x.kind==="todo"&&x.due)(ev[x.due]=ev[x.due]||[]).push(x);});
+  var ev={},rng=[];
+  items.forEach(function(x){
+   if(x.kind!=="todo"||!x.due)return;
+   if(x.end&&x.end>x.due)rng.push(x);
+   else (ev[x.due]=ev[x.due]||[]).push(x);
+  });
   Object.keys(ev).forEach(function(k){ev[k].sort(function(a,b){return tkey(a).localeCompare(tkey(b));});});
-  v.appendChild(calendar("todo",ev,function(l){
-   if(!l.length)return null;var w=$("div",{class:"pl"});
-   l.slice(0,10).forEach(function(x){w.appendChild(pillOf(x));});
-   if(l.length>10)w.appendChild($("div",{class:"more",textContent:"+"+(l.length-10)}));return w;},function(k){push({t:"day",date:k});}));
+  rng.sort(function(a,b){return a.due.localeCompare(b.due)||diffDaysStr(b.due,b.end)-diffDaysStr(a.due,a.end);});
+  v.appendChild(todoRangeCalendar(ev,rng,function(k){push({t:"day",date:k});}));
  }else{
   var box=items.filter(function(x){return x.kind==="todo"&&!x.due;});
   if(!box.length)v.appendChild($("div",{class:"empty",textContent:"보관함이 비었어요. + 로 나중에 할 일을 적어두세요"}));
@@ -1427,6 +1677,9 @@ function curPath(){
  if(page==="todo")sub=tv==="보관함"?"box":tv==="검색"?"search":tv==="설정"?"settings":"";
  if(page==="media")sub=ms.view==="보관함"?"library":ms.view==="설정"?"settings":"";
  if(page==="mark")sub=bt==="검색"?"search":bt==="설정"?"settings":"";
+ if(page==="military")sub=milTab==="휴가"?"vacation":milTab==="일과"?"schedule":milTab==="설정"?"settings":"";
+ if(page==="quotes")sub=qtTab==="검색"?"search":qtTab==="설정"?"settings":"";
+ if(page==="days")sub=ddTab==="기념일"?"anniversary":ddTab==="설정"?"settings":"";
  return NAMES[page]+(sub?"/"+sub:"");
 }
 function applyRoute(){
@@ -1435,6 +1688,9 @@ function applyRoute(){
  if(seg[0]==="todo"){page="todo";tv=sub==="box"?"보관함":sub==="search"?"검색":sub==="settings"?"설정":"할 일";}
  else if(seg[0]==="watched"){page="media";ms.view=sub==="library"?"보관함":sub==="settings"?"설정":"캘린더";}
  else if(seg[0]==="bookmark"){page="mark";bt=sub==="search"?"검색":sub==="settings"?"설정":"서랍";}
+ else if(seg[0]==="military"){page="military";milTab=sub==="vacation"?"휴가":sub==="schedule"?"일과":sub==="settings"?"설정":"홈";}
+ else if(seg[0]==="quotes"){page="quotes";qtTab=sub==="search"?"검색":sub==="settings"?"설정":"책장";}
+ else if(seg[0]==="days"){page="days";ddTab=sub==="anniversary"?"기념일":sub==="settings"?"설정":"디데이";}
 }
 function syncUrl(){
  var want=new URL(BASE+curPath(),location.href);
@@ -1448,11 +1704,34 @@ function svg(n,z){return '<svg viewBox="0 0 24 24" width="'+z+'" height="'+z+'" 
 function icon(n,bg){return $("span",{class:"ic",style:"background:"+bg,innerHTML:svg(n,18)});}
 function ib(n,t,fn,c){return $("button",{type:"button",class:c||"ghost",on:{click:fn}},$("span",{class:"ii",innerHTML:svg(n,15)}),t);}
 function gb(n,t,fn,c){return $("button",{type:"button",class:"gbtn"+(c?" "+c:""),on:{click:fn}},$("span",{class:"ii",innerHTML:svg(n,16)}),t);}
-function tabs(list,get,set){var t=$("div",{class:"tb2"});list.forEach(function(c){t.appendChild($("button",{class:get()===c?"on":"",textContent:c,on:{click:function(){set(c);render();}}}));});return t;}
-function pillOf(x){
+function tabs(list,get,set){
+ var t=$("div",{class:"tb2","data-tabkey":"tb2:"+page+":"+list.join(",")});
+ t.appendChild($("span",{class:"tab-ind"}));
+ list.forEach(function(c){t.appendChild($("button",{type:"button",class:get()===c?"on":"",textContent:c,on:{click:function(){set(c);render();}}}));});
+ return t;
+}
+function animateTabIndicators(){
+ document.querySelectorAll("[data-tabkey]").forEach(function(box){
+  var key=box.getAttribute("data-tabkey"),ind=box.querySelector(".tab-ind"),on=box.querySelector("button.on");
+  if(!ind||!on)return;
+  var l=on.offsetLeft,w=on.offsetWidth,prev=prevTabRects[key];
+  if(prev&&(prev.l!==l||prev.w!==w)){
+   ind.style.transition="none";
+   ind.style.left=prev.l+"px";ind.style.width=prev.w+"px";
+   ind.offsetWidth;
+   ind.style.transition="";
+  }else if(!prev){
+   ind.style.transition="none";
+  }
+  ind.style.left=l+"px";ind.style.width=w+"px";
+  if(!prev){ind.offsetWidth;ind.style.transition="";}
+  prevTabRects[key]={l:l,w:w};
+ });
+}
+function pillOf(x,extraCls){
  var s=tst(x),c=colorOf(x);
- var st=s==="done"?"background:"+c+";color:"+fg(c):s==="doing"?"background:linear-gradient(90deg,#d5d8dc,"+c+");color:#1d1d1f":"background:var(--gy);color:var(--tx)";
- return $("div",{class:"pill",style:st},$("span",{textContent:x.text,style:s==="done"?"text-decoration:line-through":""}));
+ var st=s==="done"?"background:"+c+";color:"+fg(c):s==="doing"?"background:linear-gradient(90deg,var(--gy) 15%,color-mix(in srgb,"+c+" 78%,var(--gy)));color:var(--tx)":"background:var(--gy);color:var(--tx)";
+ return $("div",{class:"pill"+(extraCls?" "+extraCls:""),style:st},$("span",{textContent:x.text,style:s==="done"?"text-decoration:line-through":""}));
 }
 function mdates(x){
  var set={};
@@ -1794,7 +2073,7 @@ document.addEventListener("touchend",function(e){if(!tOk||!user)return;tOk=false
 
 /* v13 */
 function subPct(u){return u.p!==undefined?u.p:(u.done?100:0);}
-function fillPill(el,p,c){el.textContent=p+"%";el.style.background="linear-gradient(90deg,"+c+" "+p+"%,#d5d8dc "+p+"%)";el.style.color=p>=50?fg(c):"#1d1d1f";}
+function fillPill(el,p,c){el.textContent=p+"%";el.style.background="linear-gradient(90deg,"+c+" "+p+"%,var(--gy) "+p+"%)";el.style.color=p>=50?fg(c):"var(--tx)";}
 function pctPill(p,c,cls){var e=$("span",{class:"pp2"+(cls?" "+cls:"")});fillPill(e,p,c);return e;}
 function alertLabel(m){return m===0?"시간이에요":(m%60===0?(m/60)+"시간 전":m+"분 전");}
 function notifyCheck2(){
@@ -1806,6 +2085,7 @@ function notifyCheck2(){
   var al=x.alerts===undefined?[0]:x.alerts,due=new Date(x.due+"T"+x.time+":00").getTime();
   al.forEach(function(m){var at=due-m*60000,k=x.id+"|"+x.due+x.time+"|"+m;if(now>=at&&now-at<=3600000&&!seen[k]){seen[k]=1;fire({text:x.text,memo:alertLabel(m)+" · "+x.time});}});
  });
+ try{milNotifyCheck(now,seen);}catch(z){}
  try{localStorage.setItem("notified",JSON.stringify(seen));}catch(e){}
 }
 ICO.bell='<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>';
@@ -2013,6 +2293,884 @@ function notifyCheck(){
 }
 setInterval(notifyCheck2,30000);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").then(function(r){swr=r;}).catch(function(){});
+
+/* === V5: Todo Range Calendar === */
+function todoRangeCalendar(evSingle,rngList,onDay){
+ var c=cur.todo,y=c.y,m=c.m,first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate(),t=today(),f=document.createDocumentFragment();
+ var go=function(d){var n=new Date(y,m+d,1);c.y=n.getFullYear();c.m=n.getMonth();sel.todo=null;render();};
+ f.appendChild($("div",{class:"cn"},$("div",{class:"cl",textContent:y+"년 "+(m+1)+"월"}),
+  $("div",{class:"row",style:"gap:6px;flex-wrap:nowrap"},
+   $("button",{class:"cb tdy",textContent:"오늘",on:{click:function(){var n=new Date();c.y=n.getFullYear();c.m=n.getMonth();sel.todo=today();render();}}}),
+   $("button",{class:"cb",textContent:"‹",on:{click:function(){go(-1);}}}),$("button",{class:"cb",textContent:"›",on:{click:function(){go(1);}}}))));
+ var wrap=$("div",{class:"cal-todo-wrap"});
+ var dwh=$("div",{class:"cal-dwh"});
+ "일월화수목금토".split("").forEach(function(d,i){dwh.appendChild($("div",{class:"dw"+(i===0?" su":i===6?" sa":""),textContent:d}));});
+ wrap.appendChild(dwh);
+ var totalCells=first+dim,numWeeks=Math.ceil(totalCells/7);
+ for(var wk=0;wk<numWeeks;wk++){
+  var wkDates=[];
+  for(var col=0;col<7;col++){
+   var dn=wk*7+col-first+1;
+   wkDates.push(dn>=1&&dn<=dim?ymd(y,m,dn):null);
+  }
+  var wStart=wkDates.filter(Boolean)[0],wEnd=wkDates.filter(Boolean).slice(-1)[0];
+  var wkEl=$("div",{class:"cal-wk"});
+  var spans=[],laneEnds=[];
+  if(wStart&&wEnd){
+   rngList.forEach(function(x){
+    if(x.end<wStart||x.due>wEnd)return;
+    var sCol=-1,eCol=-1;
+    for(var i=0;i<7;i++){
+     if(!wkDates[i])continue;
+     if(wkDates[i]>=x.due&&wkDates[i]<=x.end){
+      if(sCol<0)sCol=i;
+      eCol=i;
+     }
+    }
+    if(sCol<0)return;
+    var lane=0;
+    while(laneEnds[lane]!==undefined&&laneEnds[lane]>=sCol)lane++;
+    laneEnds[lane]=eCol;
+    spans.push({x:x,sCol:sCol,eCol:eCol,lane:lane,isStart:wkDates[sCol]===x.due,isEnd:wkDates[eCol]===x.end});
+   });
+  }
+  var maxLanes=laneEnds.length;
+  var padTop=maxLanes*18;
+  for(var col2=0;col2<7;col2++)(function(col2){
+   var k=wkDates[col2];
+   if(!k){wkEl.appendChild($("div"));return;}
+   var l=evSingle[k]||[],pl=null;
+   if(l.length){
+    pl=$("div",{class:"pl",style:padTop?"margin-top:"+padTop+"px":""});
+    l.slice(0,10).forEach(function(x){pl.appendChild(pillOf(x));});
+    if(l.length>10)pl.appendChild($("div",{class:"more",textContent:"+"+(l.length-10)}));
+   }
+   var dNum=+k.slice(8);
+   wkEl.appendChild($("div",{class:"day"+(sel.todo===k?" sel":"")+(k===t?" td":"")+(col2===0?" su":col2===6?" sa":"")+(l.length||maxLanes?" has":""),on:{click:function(){sel.todo=k;onDay(k);}}},
+    $("span",{class:"n",textContent:String(dNum)}),pl));
+  })(col2);
+  if(spans.length){
+   var spWrap=$("div",{class:"cal-spans"});
+   spans.forEach(function(sp){
+    var p=pillOf(sp.x,"span"+(sp.isStart?" sl":"")+(sp.isEnd?" sr":""));
+    p.style.gridColumn=(sp.sCol+1)+" / span "+(sp.eCol-sp.sCol+1);
+    p.style.gridRow=String(sp.lane+1);
+    p.addEventListener("click",function(e){e.stopPropagation();push({t:"item",id:sp.x.id});});
+    spWrap.appendChild(p);
+   });
+   wkEl.appendChild(spWrap);
+  }
+  wrap.appendChild(wkEl);
+ }
+ f.appendChild(wrap);
+ return f;
+}
+
+/* === V5: Military Service === */
+var MIL_BRANCHES={"육군 (18개월)":18,"해병대 (18개월)":18,"해군 (20개월)":20,"공군 (21개월)":21,"사회복무 (21개월)":21,"직접입력":0};
+function defaultMilCfg(){
+ return {
+  id:"mil_cfg",kind:"mil_cfg",branch:"육군 (18개월)",enlist:"",discharge:"",
+  ranks:{pfc:"",cpl:"",sgt:""},milDays:[],
+  schedules:[{
+   id:"sch_default",name:"기본 일과",pinned:true,
+   weekday:[
+    {id:"s1",title:"기상 및 아침점호",start:"06:30",end:"07:00",alertMin:5},
+    {id:"s2",title:"아침식사",start:"07:00",end:"08:00",alertMin:null},
+    {id:"s3",title:"오전 일과",start:"08:30",end:"11:30",alertMin:10},
+    {id:"s4",title:"점심식사",start:"11:30",end:"13:00",alertMin:null},
+    {id:"s5",title:"오후 일과",start:"13:00",end:"17:00",alertMin:10},
+    {id:"s6",title:"개인정비 / 체력단련",start:"17:00",end:"20:30",alertMin:null},
+    {id:"s7",title:"저녁점호",start:"20:30",end:"21:30",alertMin:10},
+    {id:"s8",title:"취침",start:"22:00",end:"23:59",alertMin:null}
+   ],
+   holiday:[
+    {id:"h1",title:"기상 및 점호",start:"07:30",end:"08:00",alertMin:5},
+    {id:"h2",title:"아침식사",start:"08:00",end:"09:00",alertMin:null},
+    {id:"h3",title:"자유시간 / 개인정비",start:"09:00",end:"12:00",alertMin:null},
+    {id:"h4",title:"점심식사",start:"12:00",end:"13:00",alertMin:null},
+    {id:"h5",title:"오후 휴식",start:"13:00",end:"17:30",alertMin:null},
+    {id:"h6",title:"저녁식사",start:"17:30",end:"18:30",alertMin:null},
+    {id:"h7",title:"저녁점호",start:"20:30",end:"21:30",alertMin:10}
+   ]
+  }],
+  created:Date.now()
+ };
+}
+function getMilCfg(){
+ var c=items.filter(function(x){return x.id==="mil_cfg"||x.kind==="mil_cfg";})[0];
+ if(!c)return defaultMilCfg();
+ if(!Array.isArray(c.schedules)||!c.schedules.length)c.schedules=defaultMilCfg().schedules;
+ if(!Array.isArray(c.milDays))c.milDays=[];
+ if(!c.ranks)c.ranks={pfc:"",cpl:"",sgt:""};
+ return c;
+}
+function saveMilCfg(c){save(Object.assign({id:"mil_cfg",kind:"mil_cfg",created:c.created||Date.now()},c));}
+function getPinnedSched(){
+ var c=getMilCfg();
+ return c.schedules.filter(function(s){return s.pinned;})[0]||c.schedules[0]||null;
+}
+function autoCalcMilDates(enlist,branch){
+ if(!enlist)return {discharge:"",ranks:{pfc:"",cpl:"",sgt:""}};
+ var p=enlist.split("-"),y=+p[0],m=+p[1]-1,d=+p[2];
+ var mos=MIL_BRANCHES[branch]||18;
+ var addM=function(n,sub1){var dt=new Date(y,m+n,d-(sub1?1:0));return ymd(dt.getFullYear(),dt.getMonth(),dt.getDate());};
+ var firstOf=function(n){var dt=new Date(y,m+n,1);return ymd(dt.getFullYear(),dt.getMonth(),dt.getDate());};
+ return {
+  discharge:mos?addM(mos,true):"",
+  ranks:{pfc:firstOf(3),cpl:firstOf(9),sgt:firstOf(15)}
+ };
+}
+function milMetrics(cfg){
+ if(!cfg.enlist||!cfg.discharge)return null;
+ var now=Date.now(),s=new Date(cfg.enlist+"T00:00:00").getTime(),e=new Date(cfg.discharge+"T00:00:00").getTime();
+ var total=Math.max(1,e-s),elapsed=Math.max(0,Math.min(total,now-s));
+ var pct=(elapsed/total)*100;
+ var totalDays=Math.max(1,Math.round(total/86400000));
+ var doneDays=Math.max(0,Math.min(totalDays,Math.floor((now-s)/86400000)));
+ var leftDays=Math.max(0,Math.ceil((e-now)/86400000));
+ var t=today(),rk="이병",nextRank=null;
+ var steps=[
+  {n:"이병",d:cfg.enlist},
+  {n:"일병",d:cfg.ranks.pfc},
+  {n:"상병",d:cfg.ranks.cpl},
+  {n:"병장",d:cfg.ranks.sgt},
+  {n:"전역",d:cfg.discharge}
+ ].filter(function(r){return !!r.d;});
+ steps.forEach(function(r){if(t>=r.d)rk=r.n;});
+ for(var i=0;i<steps.length;i++){if(steps[i].d>t){nextRank=steps[i];break;}}
+ return {pct:pct,totalDays:totalDays,doneDays:doneDays,leftDays:leftDays,rank:rk,nextRank:nextRank,steps:steps};
+}
+function hmToMin(hm){if(!hm)return 0;var p=hm.split(":");return (+p[0]||0)*60+(+p[1]||0);}
+function isTodayHoliday(){var dw=new Date().getDay();return dw===0||dw===6;}
+function currentSchedState(sched,forceMode){
+ if(!sched)return null;
+ var isHol=forceMode==="holiday"?true:forceMode==="weekday"?false:isTodayHoliday();
+ var list=(isHol?sched.holiday:sched.weekday)||[];
+ list=list.slice().sort(function(a,b){return (a.start||"").localeCompare(b.start||"");});
+ var n=new Date(),nowSec=n.getHours()*3600+n.getMinutes()*60+n.getSeconds();
+ var curSlot=null,nextSlot=null,prog=0,remMin=0;
+ for(var i=0;i<list.length;i++){
+  var s=list[i],st=hmToMin(s.start)*60,en=hmToMin(s.end)*60;
+  if(en<=st)en=st+1800;
+  if(nowSec>=st&&nowSec<en){
+   curSlot=s;prog=Math.min(100,Math.max(0,((nowSec-st)/(en-st))*100));remMin=Math.ceil((en-nowSec)/60);
+   nextSlot=list[i+1]||null;break;
+  }
+  if(nowSec<st&&!nextSlot){nextSlot=s;break;}
+ }
+ return {isHol:isHol,list:list,cur:curSlot,next:nextSlot,prog:prog,remMin:remMin,clock:pad(n.getHours())+":"+pad(n.getMinutes())+":"+pad(n.getSeconds())};
+}
+function milNotifyCheck(now,seen){
+ var sched=getPinnedSched();if(!sched)return;
+ var isHol=isTodayHoliday(),list=(isHol?sched.holiday:sched.weekday)||[],d=today();
+ list.forEach(function(sl){
+  if(sl.alertMin==null||sl.alertMin===""||!sl.start)return;
+  var due=new Date(d+"T"+sl.start+":00").getTime(),at=due-(+sl.alertMin)*60000;
+  var k="mil|"+sched.id+"|"+sl.id+"|"+d+"|"+sl.start+"|"+sl.alertMin;
+  if(now>=at&&now-at<=300000&&!seen[k]){
+   seen[k]=1;
+   fire({text:"["+sched.name+"] "+sl.title,memo:(+sl.alertMin===0?"지금 시작해요":sl.alertMin+"분 전 알림")+" · "+sl.start+"~"+sl.end});
+  }
+ });
+}
+function homeMilitaryWidget(){
+ var cfg=getMilCfg(),met=milMetrics(cfg),pin=getPinnedSched();
+ if(!met&&!pin)return null;
+ var st=pin?currentSchedState(pin,"auto"):null;
+ var pctEl=met?$("span",{style:"font-size:12px;font-weight:800;color:#10b981;font-variant-numeric:tabular-nums",textContent:met.pct.toFixed(4)+"%"}):null;
+ var barIn=$("i",{style:"width:"+(st&&st.cur?st.prog.toFixed(1):0)+"%"});
+ var subEl=$("div",{style:"font-size:12px;color:var(--sub);margin-top:4px;font-weight:600"});
+ var ttlEl=$("div",{style:"font-size:14px;font-weight:800"});
+ var upd=function(){
+  var m2=milMetrics(cfg),s2=pin?currentSchedState(pin,"auto"):null;
+  if(pctEl&&m2)pctEl.textContent=m2.pct.toFixed(4)+"% · D-"+m2.leftDays;
+  if(s2){
+   if(s2.cur){
+    ttlEl.textContent="📌 "+s2.cur.title+" ("+s2.cur.start+"~"+s2.cur.end+")";
+    barIn.style.width=s2.prog.toFixed(1)+"%";
+    subEl.textContent=(s2.isHol?"휴일":"평일")+" · "+s2.remMin+"분 남음"+(s2.next?" · 다음: "+s2.next.title+" ("+s2.next.start+")":"");
+   }else{
+    ttlEl.textContent="📌 "+pin.name+" · 현재 일과 없음";
+    barIn.style.width="0%";
+    subEl.textContent=(s2.isHol?"휴일":"평일")+(s2.next?" · 다음 일과: "+s2.next.title+" ("+s2.next.start+")":" · 오늘 일과 종료");
+   }
+  }
+ };
+ upd();
+ milTimer=setInterval(function(){if((page==="home"||page==="military")&&!stack.length)upd();},1000);
+ return $("div",{class:"hwid",style:"cursor:pointer",on:{click:function(){page="military";milTab="일과";if(pin)milSelSched=pin.id;render();}}},
+  $("div",{class:"hwid-hd"},
+   $("div",{class:"hwid-t"},"🎖️ military",pctEl),
+   $("span",{class:"hcard-more",textContent:"일과 알리미 ›"})
+  ),
+  ttlEl,
+  $("div",{class:"mil-now-bar",style:"margin:6px 0 4px"},barIn),
+  subEl
+ );
+}
+function militaryView(v){
+ var cfg=getMilCfg();
+ if(milTab==="설정"){milSettingsView(v,cfg);return;}
+ if(milTab==="휴가"){milVacView(v);return;}
+ if(milTab==="일과"){milSchedView(v,cfg);return;}
+ var met=milMetrics(cfg);
+ if(!met){
+  v.appendChild($("div",{class:"mil-hero"},
+   $("div",{style:"font-size:16px;font-weight:800;margin-bottom:6px",textContent:"군 복무 정보를 설정해 주세요"}),
+   $("div",{class:"s",style:"margin-bottom:12px",textContent:"입대일과 전역일을 입력하면 실시간 복무율(%)과 진급·전역 디데이가 자동으로 계산돼요."}),
+   btn("복무 정보 입력하기",function(){milTab="설정";render();},"btn")
+  ));
+ }else{
+  var pctEl=$("div",{class:"mil-pct",textContent:met.pct.toFixed(6)+"%"});
+  var barIn=$("i",{style:"width:"+met.pct.toFixed(3)+"%"});
+  v.appendChild($("div",{class:"mil-hero"},
+   $("div",{class:"mil-rank-row"},
+    $("span",{class:"mil-rank",textContent:"🎖️ "+met.rank+" · "+cfg.branch.split(" ")[0]}),
+    $("span",{class:"mil-dday",textContent:met.leftDays===0?"전역 축하해요! 🎉":"전역 D-"+met.leftDays})
+   ),
+   pctEl,
+   $("div",{class:"mil-bar"},barIn),
+   $("div",{class:"mil-meta"},
+    $("span",{textContent:"복무 "+met.doneDays+"일 / 총 "+met.totalDays+"일"}),
+    $("span",{textContent:"전역일 "+fmt(cfg.discharge)})
+   )
+  ));
+  milTimer=setInterval(function(){
+   if(page==="military"&&milTab==="홈"&&!stack.length){
+    var m2=milMetrics(cfg);
+    if(m2){pctEl.textContent=m2.pct.toFixed(6)+"%";barIn.style.width=m2.pct.toFixed(3)+"%";}
+   }
+  },1000);
+  var vacs=items.filter(function(x){return x.kind==="mil_vac";});
+  var earn=vacs.filter(function(x){return x.mode==="earn";}).reduce(function(a,b){return a+(+b.days||0);},0);
+  var used=vacs.filter(function(x){return x.mode==="use";}).reduce(function(a,b){return a+(+b.days||0);},0);
+  var rem=Math.round((earn-used)*10)/10;
+  var nextD=met.nextRank?diffDaysStr(today(),met.nextRank.d):null;
+  v.appendChild($("div",{class:"mil-grid2"},
+   $("div",{class:"mil-stat",style:"cursor:pointer",on:{click:function(){milTab="설정";render();}}},
+    $("div",{class:"ms-l",textContent:met.nextRank?"다음 진급 ("+met.nextRank.n+")":"복무 상태"}),
+    $("div",{class:"ms-v",style:"color:#10b981",textContent:nextD!=null?(nextD===0?"D-Day":"D-"+nextD):"만기 전역"}),
+    $("div",{class:"ms-s",textContent:met.nextRank?fmt(met.nextRank.d):fmt(cfg.discharge)})
+   ),
+   $("div",{class:"mil-stat",style:"cursor:pointer",on:{click:function(){milTab="휴가";render();}}},
+    $("div",{class:"ms-l",textContent:"잔여 휴가"}),
+    $("div",{class:"ms-v",style:"color:var(--ac)",textContent:rem+"일"}),
+    $("div",{class:"ms-s",textContent:"획득 "+earn+" · 사용 "+used})
+   )
+  ));
+  var tl=$("div",{class:"mil-tl"});
+  met.steps.forEach(function(st){
+   var df=diffDaysStr(today(),st.d),isCur=st.n===met.rank,isPast=df<0&&!isCur;
+   tl.appendChild($("div",{class:"mil-step"+(isCur?" cur":isPast?" past":"")},
+    $("div",{class:"st-n",textContent:st.n}),
+    $("div",{class:"st-d",textContent:st.d.slice(2).replace(/-/g,".")}),
+    $("div",{class:"st-dd",textContent:df===0?"D-Day":df>0?"D-"+df:"D+"+(-df)})
+   ));
+  });
+  v.appendChild(tl);
+ }
+ var pin=getPinnedSched();
+ if(pin){
+  var st=currentSchedState(pin,"auto");
+  v.appendChild($("div",{class:"mil-now",style:"cursor:pointer",on:{click:function(){milTab="일과";milSelSched=pin.id;render();}}},
+   $("div",{class:"mil-now-top"},
+    $("div",{style:"font-size:13px;font-weight:800;color:var(--sub)",textContent:"📌 고정 일과 · "+pin.name+" ("+(st.isHol?"휴일":"평일")+")"}),
+    $("span",{class:"hcard-more",textContent:"일과 보기 ›"})
+   ),
+   $("div",{class:"mil-now-t",textContent:st.cur?st.cur.title+" ("+st.cur.start+"~"+st.cur.end+")":"현재 진행 중인 일과 없음"}),
+   $("div",{class:"mil-now-bar"},$("i",{style:"width:"+(st.cur?st.prog.toFixed(1):0)+"%"})),
+   $("div",{class:"s",textContent:st.cur?st.remMin+"분 남음"+(st.next?" · 다음: "+st.next.title+" ("+st.next.start+")":""):(st.next?"다음 일과: "+st.next.title+" ("+st.next.start+")":"오늘 일과 종료")})
+  ));
+ }
+ v.appendChild($("div",{class:"hwid-hd",style:"margin-top:6px"},
+  $("div",{class:"hwid-t",textContent:"군 디데이"}),
+  btn("+ 추가",function(){push({t:"milday"});},"ghost")
+ ));
+ if(!cfg.milDays.length){
+  v.appendChild($("div",{class:"empty",style:"padding:18px 0",textContent:"복귀일, 훈련일 등 군 디데이를 추가해 보세요"}));
+ }else{
+  cfg.milDays.slice().sort(function(a,b){return a.date.localeCompare(b.date);}).forEach(function(md){
+   var df=diffDaysStr(today(),md.date);
+   v.appendChild($("div",{class:"dd-an-row",style:"cursor:pointer",on:{click:function(){push({t:"milday",item:md});}}},
+    $("div",null,$("div",{style:"font-weight:800;font-size:14px",textContent:md.title}),$("div",{class:"s",textContent:fmt(md.date)})),
+    $("div",{style:"font-weight:900;font-size:16px;color:"+(df>=0?"#10b981":"var(--sub)"),textContent:df===0?"D-Day":df>0?"D-"+df:"D+"+(-df)})
+   ));
+  });
+ }
+}
+function milVacView(v){
+ var vacs=items.filter(function(x){return x.kind==="mil_vac";}).sort(function(a,b){return (b.date||"").localeCompare(a.date||"")||(b.created||0)-(a.created||0);});
+ var earn=0,used=0,byType={};
+ vacs.forEach(function(x){
+  var d=+x.days||0;
+  if(x.mode==="earn"){earn+=d;byType[x.vtype]=(byType[x.vtype]||0)+d;}
+  else{used+=d;byType[x.vtype]=(byType[x.vtype]||0)-d;}
+ });
+ earn=Math.round(earn*10)/10;used=Math.round(used*10)/10;
+ var rem=Math.round((earn-used)*10)/10,rate=earn>0?Math.min(100,Math.round(used/earn*100)):0;
+ v.appendChild($("div",{class:"mil-hero"},
+  $("div",{class:"mil-rank-row"},
+   $("span",{class:"mil-rank",textContent:"✈️ 총 휴가 관리"}),
+   $("span",{class:"mil-dday",textContent:"잔여 "+rem+"일"})
+  ),
+  $("div",{class:"mil-bar",style:"margin-top:8px"},$("i",{style:"width:"+rate+"%"})),
+  $("div",{class:"mil-meta"},
+   $("span",{textContent:"총 획득 "+earn+"일"}),
+   $("span",{textContent:"사용 "+used+"일 ("+rate+"%)"})
+  )
+ ));
+ var tKeys=Object.keys(byType);
+ if(tKeys.length){
+  var tc=$("div",{class:"chips"});
+  tKeys.forEach(function(k){tc.appendChild($("span",{class:"chip",textContent:k+" "+(Math.round(byType[k]*10)/10)+"일"}));});
+  v.appendChild(tc);
+ }
+ v.appendChild(tabs(["전체","획득","사용"],function(){return milVacFilter;},function(c){milVacFilter=c;}));
+ var list=vacs.filter(function(x){return milVacFilter==="전체"||(milVacFilter==="획득"?x.mode==="earn":x.mode==="use");});
+ if(!list.length){
+  v.appendChild($("div",{class:"empty",textContent:"등록된 휴가 내역이 없어요. + 버튼으로 추가해 보세요"}));
+ }else{
+  list.forEach(function(x){
+   v.appendChild($("div",{class:"mil-vac-row",on:{click:function(){push({t:"form",k:"milvac",id:x.id});}}},
+    $("div",{class:"mil-vac-badge "+(x.mode==="earn"?"earn":"use"),textContent:(x.mode==="earn"?"+":"-")+x.days+"일"}),
+    $("div",{style:"flex:1;min-width:0"},
+     $("div",{style:"font-weight:800;font-size:14px",textContent:x.title||x.vtype}),
+     $("div",{class:"s",textContent:x.vtype+(x.date?" · "+fmt(x.date):"")+(x.memo?" · "+x.memo:"")})
+    )
+   ));
+  });
+ }
+}
+function milSchedView(v,cfg){
+ var pin=getPinnedSched();
+ if(!milSelSched||!cfg.schedules.some(function(s){return s.id===milSelSched;})){
+  milSelSched=pin?pin.id:cfg.schedules[0].id;
+ }
+ var curS=cfg.schedules.filter(function(s){return s.id===milSelSched;})[0]||cfg.schedules[0];
+ var row=$("div",{class:"chips"});
+ cfg.schedules.forEach(function(sc){
+  row.appendChild($("span",{class:"chip"+(sc.id===curS.id?" on":""),textContent:(sc.pinned?"📌 ":"")+sc.name,on:{click:function(){milSelSched=sc.id;render();}}}));
+ });
+ if(cfg.schedules.length<4){
+  row.appendChild($("span",{class:"chip",style:"border-style:dashed",textContent:"＋ 타입 추가 ("+cfg.schedules.length+"/4)",on:{click:function(){push({t:"miltyp"});}}}));
+ }
+ v.appendChild(row);
+ v.appendChild($("div",{class:"row",style:"margin-bottom:10px;justify-content:space-between;align-items:center"},
+  $("div",{class:"row",style:"gap:6px"},
+   btn(curS.pinned?"📌 고정됨":"📌 이 일과 고정",function(){
+    cfg.schedules.forEach(function(s){s.pinned=(s.id===curS.id);});
+    saveMilCfg(cfg);toast("'"+curS.name+"' 일과를 고정했어요 (알림·홈 위젯 적용)");
+   },curS.pinned?"btn":"ghost"),
+   btn("이름 변경",function(){push({t:"miltyp",schedId:curS.id});},"ghost"),
+   cfg.schedules.length>1?btn("삭제",function(){
+    if(!confirm("'"+curS.name+"' 일과 타입을 삭제할까요?"))return;
+    cfg.schedules=cfg.schedules.filter(function(s){return s.id!==curS.id;});
+    if(!cfg.schedules.some(function(s){return s.pinned;}))cfg.schedules[0].pinned=true;
+    milSelSched=cfg.schedules[0].id;saveMilCfg(cfg);
+   },"ghost"):null
+  ),
+  btn(milDayMode==="auto"?(isTodayHoliday()?"자동:휴일":"자동:평일"):milDayMode==="weekday"?"수동:평일":"수동:휴일",function(){
+   milDayMode=milDayMode==="auto"?"weekday":milDayMode==="weekday"?"holiday":"auto";render();
+  },"ghost")
+ ));
+ var st=currentSchedState(curS,milDayMode);
+ var clkEl=$("div",{class:"mil-now-clk",textContent:st.clock});
+ var titleEl=$("div",{class:"mil-now-t",textContent:st.cur?st.cur.title:"현재 진행 중인 일과 없음"});
+ var barIn=$("i",{style:"width:"+(st.cur?st.prog.toFixed(1):0)+"%"});
+ var subEl=$("div",{class:"s",textContent:st.cur?(st.cur.start+" ~ "+st.cur.end+" · "+st.remMin+"분 남음"+(st.next?" · 다음: "+st.next.title+" ("+st.next.start+")":"")):(st.next?"다음 일과: "+st.next.title+" ("+st.next.start+")":"오늘 일과가 모두 끝났어요")});
+ v.appendChild($("div",{class:"mil-now"},
+  $("div",{class:"mil-now-top"},$("span",{style:"font-size:12px;font-weight:800;color:var(--sub)",textContent:(st.isHol?"휴일 일과 기준":"평일 일과 기준")+(curS.pinned?" · 🔔 알림 활성":"")}),clkEl),
+  titleEl,$("div",{class:"mil-now-bar"},barIn),subEl
+ ));
+ milTimer=setInterval(function(){
+  if(page==="military"&&milTab==="일과"&&!stack.length){
+   var s2=currentSchedState(curS,milDayMode);
+   clkEl.textContent=s2.clock;
+   titleEl.textContent=s2.cur?s2.cur.title:"현재 진행 중인 일과 없음";
+   barIn.style.width=(s2.cur?s2.prog.toFixed(1):0)+"%";
+   subEl.textContent=s2.cur?(s2.cur.start+" ~ "+s2.cur.end+" · "+s2.remMin+"분 남음"+(s2.next?" · 다음: "+s2.next.title+" ("+s2.next.start+")":"")):(s2.next?"다음 일과: "+s2.next.title+" ("+s2.next.start+")":"오늘 일과가 모두 끝났어요");
+  }
+ },1000);
+ var cols=$("div",{class:"mil-cols"});
+ [["weekday","평일 일과",!st.isHol],["holiday","휴일 일과",st.isHol]].forEach(function(def){
+  var key=def[0],label=def[1],isAct=def[2];
+  var list=(curS[key]||[]).slice().sort(function(a,b){return (a.start||"").localeCompare(b.start||"");});
+  var col=$("div",{class:"mil-col"+(isAct?" active-day":"")},
+   $("div",{class:"mil-col-hd"},
+    $("b",{textContent:label+(isAct?" ●":"")}),
+    $("button",{type:"button",class:"tp",style:"width:24px;height:24px;font-size:14px",textContent:"+",on:{click:function(){push({t:"milslot",schedId:curS.id,dayType:key});}}})
+   )
+  );
+  if(!list.length){
+   col.appendChild($("div",{class:"s",style:"text-align:center;padding:18px 0",textContent:"일과 없음"}));
+  }else{
+   list.forEach(function(sl){
+    var isNow=isAct&&st.cur&&st.cur.id===sl.id;
+    col.appendChild($("div",{class:"mil-slot"+(isNow?" now":""),on:{click:function(){push({t:"milslot",schedId:curS.id,dayType:key,slot:sl});}}},
+     isNow?$("div",{class:"mil-slot-prog",style:"width:"+st.prog.toFixed(1)+"%"}):null,
+     $("div",{class:"mil-slot-c"},
+      $("div",{class:"mil-slot-tm",textContent:sl.start+"~"+sl.end}),
+      $("div",{class:"mil-slot-nm",textContent:sl.title}),
+      sl.alertMin!=null&&sl.alertMin!==""?$("span",{class:"mil-slot-al",textContent:"🔔 "+(+sl.alertMin===0?"정시":sl.alertMin+"분 전")}):null
+     )
+    ));
+   });
+  }
+  cols.appendChild(col);
+ });
+ v.appendChild(cols);
+}
+function milSettingsView(v,cfg){
+ var br=opts($("select"),Object.keys(MIL_BRANCHES),cfg.branch||"육군 (18개월)");
+ var en=$("input",{type:"date",value:cfg.enlist||""});
+ var ds=$("input",{type:"date",value:cfg.discharge||""});
+ var r1=$("input",{type:"date",value:(cfg.ranks&&cfg.ranks.pfc)||""});
+ var r2=$("input",{type:"date",value:(cfg.ranks&&cfg.ranks.cpl)||""});
+ var r3=$("input",{type:"date",value:(cfg.ranks&&cfg.ranks.sgt)||""});
+ var recalc=function(){
+  if(!en.value||br.value==="직접입력")return;
+  var a=autoCalcMilDates(en.value,br.value);
+  ds.value=a.discharge;r1.value=a.ranks.pfc;r2.value=a.ranks.cpl;r3.value=a.ranks.sgt;
+ };
+ br.addEventListener("change",recalc);
+ en.addEventListener("change",recalc);
+ v.appendChild($("form",{class:"card",on:{submit:function(ev){
+  ev.preventDefault();
+  cfg.branch=br.value;cfg.enlist=en.value;cfg.discharge=ds.value;
+  cfg.ranks={pfc:r1.value,cpl:r2.value,sgt:r3.value};
+  saveMilCfg(cfg);toast("복무 정보를 저장했어요");milTab="홈";render();
+ }}},
+  $("div",{style:"font-size:15px;font-weight:800;margin-bottom:4px",textContent:"군 복무 기본 설정"}),
+  fld("군별",br),
+  $("div",{class:"row",style:"flex-wrap:nowrap;gap:8px"},fld("입대일",en),fld("전역일",ds)),
+  $("div",{style:"font-size:12px;font-weight:700;color:var(--sub);margin-top:4px",textContent:"진급일 (입대일 입력 시 자동 계산 · 수정 가능)"}),
+  fld("일병 진급일",r1),fld("상병 진급일",r2),fld("병장 진급일",r3),
+  $("button",{type:"submit",class:"btn",style:"margin-top:6px",textContent:"저장"})
+ ));
+ v.appendChild($("div",{class:"card"},
+  $("div",{style:"font-size:14px;font-weight:800",textContent:"일과 알림 안내"}),
+  $("div",{class:"s",textContent:"일과 탭에서 📌 고정(Pin)한 일과 타입의 평일/휴일 스케줄에 따라 시작 N분 전 알림이 울려요. 브라우저 알림 권한이 필요해요."}),
+  btn("알림 권한 요청",function(){if("Notification" in window)Notification.requestPermission().then(function(p){toast("알림 권한: "+p);});},"ghost")
+ ));
+}
+function milPickSheet(){
+ var curId=milSelSched||(getPinnedSched()&&getPinnedSched().id);
+ return $("div",null,$("div",{class:"sh",textContent:"무엇을 추가할까요?"}),
+  $("button",{type:"button",class:"pk",on:{click:function(){stack.pop();push({t:"form",k:"milvac",id:null});}}},icon("star","#10b981"),$("span",{textContent:"휴가 내역 추가"})),
+  $("button",{type:"button",class:"pk",on:{click:function(){stack.pop();push({t:"milday"});}}},icon("bookmark","#3182f6"),$("span",{textContent:"군 디데이 추가"})),
+  $("button",{type:"button",class:"pk",on:{click:function(){stack.pop();push({t:"milslot",schedId:curId,dayType:isTodayHoliday()?"holiday":"weekday"});}}},icon("bell","#f59e0b"),$("span",{textContent:"일과 항목 추가"}))
+ );
+}
+function milVacForm(x){
+ var e=x||{};
+ var mode=e.mode||"earn";
+ var vt=opts($("select"),["연가","포상","위로","청원","외박","외출","기타"],e.vtype||"연가");
+ var days=$("input",{type:"number",step:"0.5",min:"0.5",placeholder:"일수 (예: 3, 0.5)",required:true,value:e.days!=null?e.days:"1"});
+ var title=$("input",{placeholder:"내용 (예: 1차 정기휴가, 특급전사 포상)",value:e.title||""});
+ var date=$("input",{type:"date",value:e.date||today()});
+ var memo=$("input",{placeholder:"메모 (선택)",value:e.memo||""});
+ var mRow=$("div",{class:"row",style:"flex-wrap:nowrap;gap:6px"});
+ var drawM=function(){
+  mRow.textContent="";
+  [["earn","+ 휴가 획득"],["use","- 휴가 사용"]].forEach(function(p){
+   mRow.appendChild($("button",{type:"button",class:"seg"+(mode===p[0]?" on":""),style:"flex:1",textContent:p[1],on:{click:function(){mode=p[0];drawM();}}}));
+  });
+ };
+ drawM();
+ return $("form",{class:"card",on:{submit:function(ev){
+  ev.preventDefault();
+  finish(Object.assign({},e,{id:e.id||nid(),kind:"mil_vac",mode:mode,vtype:vt.value,days:+days.value||0,title:title.value.trim()||vt.value,date:date.value,memo:memo.value.trim(),created:e.created||Date.now()}));
+ }}},
+  $("div",{class:"sh",textContent:x?"휴가 내역 수정":"휴가 내역 추가"}),
+  mRow,
+  $("div",{class:"row",style:"flex-wrap:nowrap;gap:8px"},fld("종류",vt),fld("일수",days)),
+  fld("내용",clr(title)),fld("날짜",date),fld("메모",clr(memo)),
+  fbtns(x?"저장":"추가"),
+  x?$("div",{class:"fbx"},btn("삭제하기",function(){if(confirm("삭제할까요?")){del(x.id);stack.pop();}},"ghost red")):null
+ );
+}
+function milSlotSheet(m){
+ var cfg=getMilCfg(),sc=cfg.schedules.filter(function(s){return s.id===m.schedId;})[0]||cfg.schedules[0];
+ var sl=m.slot||{},dayType=m.dayType||"weekday";
+ var title=$("input",{placeholder:"일과명 (예: 경계근무, 저녁점호)",required:true,value:sl.title||""});
+ var st=$("input",{type:"time",required:true,value:sl.start||"09:00"});
+ var en=$("input",{type:"time",required:true,value:sl.end||"10:00"});
+ var alOn=(sl.alertMin!=null&&sl.alertMin!=="");
+ var alVal=$("input",{type:"number",min:0,max:180,value:alOn?sl.alertMin:10,style:"width:80px;flex:none"});
+ var alBox=$("div");
+ var drawAl=function(){
+  alBox.textContent="";
+  var chipsW=$("div",{class:"chips",style:"margin-bottom:6px"});
+  [["없음",null],["정시",0],["5분 전",5],["10분 전",10],["15분 전",15],["30분 전",30]].forEach(function(p){
+   var isOn=(p[1]===null?!alOn:(alOn&&+alVal.value===p[1]));
+   chipsW.appendChild($("span",{class:"chip"+(isOn?" on":""),textContent:p[0],on:{click:function(){
+    if(p[1]===null)alOn=false;else{alOn=true;alVal.value=p[1];}
+    drawAl();
+   }}}));
+  });
+  alBox.appendChild(chipsW);
+  if(alOn)alBox.appendChild($("div",{class:"row",style:"align-items:center;gap:6px"},$("span",{class:"s",textContent:"시작"}),alVal,$("span",{class:"s",textContent:"분 전 알림"})));
+ };
+ drawAl();
+ return $("form",{class:"card",on:{submit:function(ev){
+  ev.preventDefault();
+  var list=sc[dayType]=sc[dayType]||[];
+  var obj={id:sl.id||nid(),title:title.value.trim(),start:st.value,end:en.value,alertMin:alOn?Math.max(0,+alVal.value||0):null};
+  var idx=list.findIndex(function(r){return r.id===obj.id;});
+  if(idx>=0)list[idx]=obj;else list.push(obj);
+  saveMilCfg(cfg);stack.pop();render();
+ }}},
+  $("div",{class:"sh",textContent:(dayType==="holiday"?"휴일":"평일")+" 일과 "+(sl.id?"수정":"추가")}),
+  fld("일과명",clr(title)),
+  $("div",{class:"row",style:"flex-wrap:nowrap;gap:8px"},fld("시작",st),fld("종료",en)),
+  $("div",{style:"font-size:11.5px;font-weight:700;color:var(--sub)",textContent:"시작 전 알림"}),
+  alBox,
+  fbtns(sl.id?"저장":"추가"),
+  sl.id?$("div",{class:"fbx"},btn("이 일과 삭제",function(){
+   sc[dayType]=(sc[dayType]||[]).filter(function(r){return r.id!==sl.id;});
+   saveMilCfg(cfg);stack.pop();render();
+  },"ghost red")):null
+ );
+}
+function milTypeSheet(m){
+ var cfg=getMilCfg(),ex=m.schedId?cfg.schedules.filter(function(s){return s.id===m.schedId;})[0]:null;
+ var nm=$("input",{placeholder:"일과 타입 이름 (예: 평시, 훈련, 파견, 당직)",required:true,value:ex?ex.name:""});
+ return $("form",{class:"card",on:{submit:function(ev){
+  ev.preventDefault();
+  if(ex){ex.name=nm.value.trim();}
+  else{
+   if(cfg.schedules.length>=4){toast("일과 타입은 최대 4개까지예요");return;}
+   var ns={id:nid(),name:nm.value.trim(),pinned:false,weekday:[],holiday:[]};
+   cfg.schedules.push(ns);milSelSched=ns.id;
+  }
+  saveMilCfg(cfg);stack.pop();render();
+ }}},
+  $("div",{class:"sh",textContent:ex?"일과 타입 이름 변경":"새 일과 타입 추가"}),
+  fld("타입 이름",clr(nm)),
+  fbtns(ex?"저장":"추가")
+ );
+}
+function milDaySheet(m){
+ var cfg=getMilCfg(),ex=m.item||null;
+ var t=$("input",{placeholder:"디데이 이름 (예: 정기휴가, 유격훈련)",required:true,value:ex?ex.title:""});
+ var d=$("input",{type:"date",required:true,value:ex?ex.date:today()});
+ return $("form",{class:"card",on:{submit:function(ev){
+  ev.preventDefault();
+  var obj={id:ex?ex.id:nid(),title:t.value.trim(),date:d.value};
+  var idx=cfg.milDays.findIndex(function(r){return r.id===obj.id;});
+  if(idx>=0)cfg.milDays[idx]=obj;else cfg.milDays.push(obj);
+  saveMilCfg(cfg);stack.pop();render();
+ }}},
+  $("div",{class:"sh",textContent:ex?"군 디데이 수정":"군 디데이 추가"}),
+  fld("이름",clr(t)),fld("날짜",d),
+  fbtns(ex?"저장":"추가"),
+  ex?$("div",{class:"fbx"},btn("삭제하기",function(){
+   cfg.milDays=cfg.milDays.filter(function(r){return r.id!==ex.id;});
+   saveMilCfg(cfg);stack.pop();render();
+  },"ghost red")):null
+ );
+}
+
+/* === V5: Quotes Service (linked with watched books) === */
+function watchedBooks(){
+ return items.filter(function(x){return x.kind==="media"&&x.mtype==="책";}).sort(function(a,b){return (b.created||0)-(a.created||0);});
+}
+function quotesView(v){
+ var books=watchedBooks(),qs=items.filter(function(x){return x.kind==="quote";});
+ if(qtTab==="설정"){
+  v.appendChild($("div",{class:"card"},
+   $("div",{style:"font-size:15px;font-weight:800",textContent:"quotes 요약"}),
+   $("div",{class:"s",textContent:"연동된 책 "+books.length+"권 · 저장된 구절 "+qs.length+"개"}),
+   btn("모든 구절 텍스트 복사",function(){
+    var bMap={};books.forEach(function(b){bMap[b.id]=b.title;});
+    var txt=qs.map(function(x){return "["+(bMap[x.bookId]||"기타")+(x.page?" p."+x.page:"")+"]\n"+x.text+(x.memo?"\n- "+x.memo:"");}).join("\n\n");
+    if(!txt){toast("복사할 구절이 없어요");return;}
+    navigator.clipboard&&navigator.clipboard.writeText(txt).then(function(){toast("클립보드에 복사했어요");});
+   },"btn")
+  ));
+  return;
+ }
+ if(qtTab==="검색"){
+  var listEl=$("div");
+  var draw=function(){
+   listEl.textContent="";
+   var bMap={};books.forEach(function(b){bMap[b.id]=b;});
+   var res=qs.filter(function(x){
+    var bt2=(bMap[x.bookId]&&bMap[x.bookId].title)||"";
+    return hit(x.text||"")||hit(x.memo||"")||hit(x.page||"")||hit(bt2);
+   });
+   if(!res.length){listEl.appendChild($("div",{class:"empty",textContent:"검색 결과가 없어요"}));return;}
+   res.forEach(function(x){listEl.appendChild(quoteCardEl(x,bMap[x.bookId]));});
+  };
+  v.appendChild(search("구절, 메모, 책 제목, 페이지 검색",draw));
+  draw();v.appendChild(listEl);
+  return;
+ }
+ if(qBook){
+  var bk=books.filter(function(b){return b.id===qBook;})[0];
+  var bqs=qs.filter(function(x){return qBook==="__etc"?!books.some(function(b){return b.id===x.bookId;}):x.bookId===qBook;});
+  v.appendChild($("div",{class:"row",style:"margin-bottom:10px;justify-content:space-between;align-items:center"},
+   btn("← 책장으로",function(){qBook=null;render();},"ghost"),
+   $("div",{class:"row",style:"gap:6px"},
+    bk?btn("watched 상세",function(){push({t:"view",id:bk.id});},"ghost"):null,
+    btn("+ 구절 추가",function(){push({t:"form",k:"quote",id:null,bookId:bk?bk.id:""});},"btn")
+   )
+  ));
+  if(bk){
+   v.appendChild($("div",{class:"card",style:"flex-direction:row;align-items:center;gap:12px"},
+    bk.poster?$("img",{src:bk.poster,alt:"",style:"width:54px;height:78px;border-radius:8px;object-fit:cover;flex:none"}):$("div",{style:"width:54px;height:78px;border-radius:8px;background:var(--gy);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none",textContent:"📖"}),
+    $("div",{style:"flex:1;min-width:0"},
+     $("div",{style:"font-size:15px;font-weight:800",textContent:bk.title}),
+     $("div",{class:"s",style:"margin-top:3px",textContent:(bk.rating?"★ "+bk.rating.toFixed(1)+" · ":"")+"구절 "+bqs.length+"개"})
+    )
+   ));
+  }
+  if(!bqs.length)v.appendChild($("div",{class:"empty",textContent:"아직 저장된 구절이 없어요. + 버튼으로 인상 깊은 문장을 남겨보세요"}));
+  else bqs.forEach(function(x){v.appendChild(quoteCardEl(x,null));});
+  return;
+ }
+ var cntMap={};qs.forEach(function(x){cntMap[x.bookId]=(cntMap[x.bookId]||0)+1;});
+ var orphanQs=qs.filter(function(x){return !books.some(function(b){return b.id===x.bookId;});});
+ if(!books.length&&!orphanQs.length){
+  v.appendChild($("div",{class:"empty",textContent:"watched에 등록된 책이 아직 없어요.\n+ 버튼에서 '새 책 평가하기'로 책을 추가해 보세요!"}));
+  return;
+ }
+ var shelf=$("div",{class:"q-shelf"});
+ books.forEach(function(b){
+  var c=cntMap[b.id]||0;
+  shelf.appendChild($("div",{class:"q-book",on:{click:function(){qBook=b.id;render();}}},
+   $("div",{class:"q-cover"},
+    b.poster?$("img",{src:b.poster,alt:""}):$("span",{textContent:b.title}),
+    $("span",{class:"q-cnt",textContent:"💬 "+c})
+   ),
+   $("div",{class:"q-bt",textContent:b.title})
+  ));
+ });
+ if(orphanQs.length){
+  shelf.appendChild($("div",{class:"q-book",on:{click:function(){qBook="__etc";render();}}},
+   $("div",{class:"q-cover"},$("span",{textContent:"기타 구절"}),$("span",{class:"q-cnt",textContent:"💬 "+orphanQs.length})),
+   $("div",{class:"q-bt",textContent:"책 미지정"})
+  ));
+ }
+ v.appendChild(shelf);
+}
+function quoteCardEl(x,bookObj){
+ var dt=new Date(x.created||Date.now());
+ return $("div",{class:"q-card",on:{click:function(){push({t:"form",k:"quote",id:x.id});}}},
+  $("div",{class:"q-txt",textContent:"“"+x.text+"”"}),
+  x.memo?$("div",{class:"q-memo",textContent:x.memo}):null,
+  $("div",{class:"q-meta"},
+   $("span",{textContent:bookObj?"📖 "+bookObj.title:""}),
+   $("span",{textContent:(x.page?"p."+x.page+" · ":"")+ymd(dt.getFullYear(),dt.getMonth(),dt.getDate()).replace(/-/g,".")})
+  )
+ );
+}
+function qPickSheet(){
+ return $("div",null,$("div",{class:"sh",textContent:"무엇을 할까요?"}),
+  $("button",{type:"button",class:"pk",on:{click:function(){
+   stack.pop();page="media";render();push({t:"form",k:"media",id:null,status:"봤어요",mtype:"책"});
+  }}},icon("star","#f59e0b"),$("span",{textContent:"새 책 평가하기"})),
+  $("button",{type:"button",class:"pk",on:{click:function(){
+   stack.pop();push({t:"form",k:"quote",id:null,bookId:(qBook&&qBook!=="__etc")?qBook:""});
+  }}},icon("note","#8b5cf6"),$("span",{textContent:"책에 메모하기"}))
+ );
+}
+function quoteForm(x,m){
+ var e=x||{},books=watchedBooks();
+ var bOpts=[["","(책 선택 안 함)"]].concat(books.map(function(b){return [b.id,b.title];}));
+ var selB=opts($("select"),bOpts,e.bookId||(m&&m.bookId)||"");
+ var txt=$("textarea",{placeholder:"인상 깊게 읽은 구절을 적어보세요",required:true,value:e.text||""});
+ var pg=$("input",{placeholder:"페이지 (예: 142)",value:e.page||""});
+ var mm=$("textarea",{placeholder:"내 생각 / 메모 (선택)",style:"min-height:70px",value:e.memo||""});
+ return $("form",{class:"card",on:{submit:function(ev){
+  ev.preventDefault();
+  finish(Object.assign({},e,{id:e.id||nid(),kind:"quote",bookId:selB.value,text:txt.value.trim(),page:pg.value.trim(),memo:mm.value.trim(),created:e.created||Date.now()}));
+ }}},
+  $("div",{class:"sh",textContent:x?"구절 수정":"책에 메모하기"}),
+  fld("책 선택",selB),
+  fld("구절",clr(txt,true)),
+  fld("페이지",clr(pg)),
+  fld("메모",clr(mm,true)),
+  fbtns(x?"저장":"추가"),
+  x?$("div",{class:"fbx"},btn("삭제하기",function(){if(confirm("이 구절을 삭제할까요?")){del(x.id);stack.pop();}},"ghost red")):null
+ );
+}
+
+/* === V5: Days (D-Day) Service === */
+var DD_EMOJIS=["🎯","🎂","❤️","✈️","🎓","💼","🎉","📅","⭐","🔥","💊","💰"];
+function ddayCalc(x){
+ var t=today(),base=x.date;
+ if(!base)return {label:"—",sub:"",sortVal:999999};
+ if(x.mode==="count"){
+  var df=diffDaysStr(base,t)+1;
+  return {label:df>0?df+"일":"D-"+(1-df),sub:fmt(base)+" 부터",sortVal:df>0?df:Math.abs(df)};
+ }
+ if(x.mode==="yearly"){
+  var n=new Date(),p=base.split("-"),ty=n.getFullYear(),cand=ymd(ty,+p[1]-1,+p[2]);
+  if(cand<t)cand=ymd(ty+1,+p[1]-1,+p[2]);
+  var df2=diffDaysStr(t,cand),nth=(+cand.slice(0,4))-(+p[0]);
+  return {label:df2===0?"D-Day":"D-"+df2,sub:"매년 "+(+p[1])+"월 "+(+p[2])+"일"+(nth>0?" ("+nth+"주년)":""),sortVal:df2};
+ }
+ if(x.mode==="monthly"){
+  var n2=new Date(),day=+base.slice(8),ty2=n2.getFullYear(),tm2=n2.getMonth();
+  var maxD=new Date(ty2,tm2+1,0).getDate(),cand2=ymd(ty2,tm2,Math.min(day,maxD));
+  if(cand2<t){var nx=new Date(ty2,tm2+1,1),maxD2=new Date(nx.getFullYear(),nx.getMonth()+1,0).getDate();cand2=ymd(nx.getFullYear(),nx.getMonth(),Math.min(day,maxD2));}
+  var df3=diffDaysStr(t,cand2);
+  return {label:df3===0?"D-Day":"D-"+df3,sub:"매월 "+day+"일",sortVal:df3};
+ }
+ var d0=diffDaysStr(t,base);
+ return {label:d0===0?"D-Day":d0>0?"D-"+d0:"D+"+(-d0),sub:fmt(base),sortVal:d0>=0?d0:100000-d0};
+}
+function ddayAnniversaries(x){
+ if(!x.date)return [];
+ var out=[],t=today(),p=x.date.split("-"),y=+p[0],m=+p[1]-1,d=+p[2];
+ [100,200,300,500,1000,1500,2000].forEach(function(n){
+  var dt=addDaysStr(x.date,n-1);
+  out.push({label:n+"일",date:dt,diff:diffDaysStr(t,dt),title:x.title,emoji:x.emoji||"📅",color:x.color||"#ec4899"});
+ });
+ [1,2,3,4,5,10].forEach(function(yr){
+  var dt=ymd(y+yr,m,d);
+  out.push({label:yr+"주년",date:dt,diff:diffDaysStr(t,dt),title:x.title,emoji:x.emoji||"📅",color:x.color||"#ec4899"});
+ });
+ return out.sort(function(a,b){return a.date.localeCompare(b.date);});
+}
+function homeDaysWidget(){
+ var pins=items.filter(function(x){return x.kind==="dday"&&x.pinned;});
+ if(!pins.length)return null;
+ var strip=$("div",{class:"hd-strip"});
+ pins.forEach(function(x){
+  var r=ddayCalc(x),col=x.color||"#ec4899";
+  strip.appendChild($("div",{class:"hd-chip",style:"border-left:3.5px solid "+col,on:{click:function(){push({t:"ddview",id:x.id});}}},
+   $("div",{class:"hdc-top"},$("span",{textContent:x.emoji||"📅"}),$("span",{class:"hdc-d",style:"color:"+col,textContent:r.label})),
+   $("div",{class:"hdc-t",textContent:x.title})
+  ));
+ });
+ return $("div",{class:"hwid"},
+  $("div",{class:"hwid-hd"},
+   $("div",{class:"hwid-t",textContent:"📅 고정 디데이"}),
+   $("button",{type:"button",class:"hcard-more",textContent:"전체 ›",on:{click:function(){page="days";ddTab="디데이";render();}}})
+  ),
+  strip
+ );
+}
+function daysView(v){
+ var list=items.filter(function(x){return x.kind==="dday";});
+ if(ddTab==="설정"){
+  v.appendChild($("div",{class:"card"},
+   $("div",{style:"font-size:15px;font-weight:800",textContent:"days 설정"}),
+   $("div",{class:"s",textContent:"등록된 디데이 "+list.length+"개 (상단 고정 "+list.filter(function(x){return x.pinned;}).length+"개)"}),
+   fld("정렬 기준",opts($("select",{onchange:function(){ddSort=this.value;render();}}),["고정 우선","가까운 순","등록 순"],ddSort))
+  ));
+  return;
+ }
+ if(ddTab==="기념일"){
+  var allAn=[];
+  list.forEach(function(x){ddayAnniversaries(x).forEach(function(a){if(a.diff>=0&&a.diff<=365)allAn.push(a);});});
+  allAn.sort(function(a,b){return a.diff-b.diff;});
+  if(!allAn.length){v.appendChild($("div",{class:"empty",textContent:"다가오는 1년 이내 기념일이 없어요"}));return;}
+  allAn.slice(0,40).forEach(function(a){
+   v.appendChild($("div",{class:"dd-an-row"},
+    $("div",null,
+     $("div",{style:"font-weight:800;font-size:14px",textContent:a.emoji+" "+a.title+" · "+a.label}),
+     $("div",{class:"s",textContent:fmt(a.date)})
+    ),
+    $("div",{style:"font-weight:900;font-size:15px;color:"+a.color,textContent:a.diff===0?"D-Day":"D-"+a.diff})
+   ));
+  });
+  return;
+ }
+ if(!list.length){
+  v.appendChild($("div",{class:"empty",textContent:"등록된 디데이가 없어요. + 버튼으로 소중한 날을 추가해 보세요"}));
+  return;
+ }
+ var sorted=list.slice().sort(function(a,b){
+  if(ddSort==="고정 우선"){var pa=a.pinned?0:1,pb=b.pinned?0:1;if(pa!==pb)return pa-pb;}
+  if(ddSort==="등록 순")return (b.created||0)-(a.created||0);
+  return ddayCalc(a).sortVal-ddayCalc(b).sortVal;
+ });
+ sorted.forEach(function(x){
+  var r=ddayCalc(x),col=x.color||"#ec4899";
+  v.appendChild($("div",{class:"dd-card",on:{click:function(){push({t:"ddview",id:x.id});}}},
+   $("div",{class:"dd-bar",style:"background:"+col}),
+   $("div",{class:"dd-ico",style:"background:"+col+"22",textContent:x.emoji||"📅"}),
+   $("div",{class:"dd-mid"},
+    $("div",{class:"dd-title",textContent:(x.pinned?"📌 ":"")+x.title}),
+    $("div",{class:"dd-sub",textContent:r.sub+(x.memo?" · "+x.memo:"")})
+   ),
+   $("div",{class:"dd-val"},
+    $("div",{class:"dd-big",style:"color:"+col,textContent:r.label}),
+    $("div",{class:"dd-tag",textContent:{dday:"디데이",count:"날짜수",yearly:"매년",monthly:"매월"}[x.mode||"dday"]})
+   )
+  ));
+ });
+}
+function ddayViewSheet(x){
+ if(!x)return $("div");
+ var r=ddayCalc(x),col=x.color||"#ec4899",ans=ddayAnniversaries(x);
+ var w=$("div",null,
+  $("div",{style:"text-align:center;padding:8px 0 14px"},
+   $("div",{style:"font-size:34px;margin-bottom:4px",textContent:x.emoji||"📅"}),
+   $("div",{style:"font-size:17px;font-weight:800",textContent:x.title}),
+   $("div",{style:"font-size:32px;font-weight:900;color:"+col+";margin:6px 0 2px",textContent:r.label}),
+   $("div",{class:"s",textContent:r.sub}),
+   x.memo?$("div",{class:"s",style:"margin-top:4px",textContent:x.memo}):null
+  ),
+  $("div",{class:"row",style:"margin-bottom:14px;flex-wrap:nowrap"},
+   gb("star",x.pinned?"고정 해제":"홈에 고정",function(){x.pinned=!x.pinned;save(x);toast(x.pinned?"홈 화면에 고정했어요":"고정을 해제했어요");}),
+   gb("edit","수정",function(){push({t:"form",k:"dday",id:x.id});}),
+   gb("trash","삭제",function(){if(confirm("삭제할까요?")){del(x.id);stack.pop();}},"red")
+  ),
+  $("div",{style:"font-size:13px;font-weight:800;margin-bottom:8px;color:var(--sub)",textContent:"기념일 자동 계산"})
+ );
+ ans.forEach(function(a){
+  w.appendChild($("div",{class:"dd-an-row"+(a.diff<0?" past":"")},
+   $("div",null,$("div",{style:"font-weight:800;font-size:13.5px",textContent:a.label}),$("div",{class:"s",textContent:fmt(a.date)})),
+   $("div",{style:"font-weight:800;font-size:14px;color:"+(a.diff>=0?col:"var(--sub)"),textContent:a.diff===0?"D-Day":a.diff>0?"D-"+a.diff:"D+"+(-a.diff)})
+  ));
+ });
+ return w;
+}
+function ddayForm(x){
+ var e=x||{},mode=e.mode||"dday",emoji=e.emoji||"🎯",color=e.color||"#ec4899",pinned=!!e.pinned;
+ var title=$("input",{placeholder:"디데이 제목 (예: 시험, 전역, 기념일)",required:true,value:e.title||""});
+ var date=$("input",{type:"date",required:true,value:e.date||today()});
+ var memo=$("input",{placeholder:"메모 (선택)",value:e.memo||""});
+ var mRow=$("div",{class:"chips"}),eRow=$("div",{class:"chips"}),cRow=$("div",{class:"row",style:"gap:8px;align-items:center"});
+ var drawM=function(){
+  mRow.textContent="";
+  [["dday","디데이"],["count","1일부터"],["yearly","매년 반복"],["monthly","매월 반복"]].forEach(function(p){
+   mRow.appendChild($("span",{class:"chip"+(mode===p[0]?" on":""),textContent:p[1],on:{click:function(){mode=p[0];drawM();}}}));
+  });
+ };
+ var drawE=function(){
+  eRow.textContent="";
+  DD_EMOJIS.forEach(function(em){
+   eRow.appendChild($("span",{class:"chip"+(emoji===em?" on":""),style:"font-size:16px;padding:4px 9px",textContent:em,on:{click:function(){emoji=em;drawE();}}}));
+  });
+ };
+ var drawC=function(){
+  cRow.textContent="";
+  ["#ec4899","#3182f6","#10b981","#f59e0b","#8b5cf6","#ef4444","#06b6d4"].forEach(function(c){
+   cRow.appendChild($("button",{type:"button",style:"width:26px;height:26px;border-radius:50%;border:"+(color===c?"3px solid var(--tx)":"2px solid transparent")+";background:"+c+";cursor:pointer",on:{click:function(){color=c;drawC();}}}));
+  });
+ };
+ drawM();drawE();drawC();
+ var pinCk=$("label",{class:"ck"},$("input",{type:"checkbox",checked:pinned,onchange:function(){pinned=this.checked;}}),"상단 및 홈 화면에 고정");
+ return $("form",{class:"card",on:{submit:function(ev){
+  ev.preventDefault();
+  finish(Object.assign({},e,{id:e.id||nid(),kind:"dday",title:title.value.trim(),date:date.value,mode:mode,emoji:emoji,color:color,pinned:pinned,memo:memo.value.trim(),created:e.created||Date.now()}));
+ }}},
+  $("div",{class:"sh",textContent:x?"디데이 수정":"새 디데이 추가"}),
+  fld("제목",clr(title)),fld("기준 날짜",date),
+  $("div",{style:"font-size:11.5px;font-weight:700;color:var(--sub)",textContent:"계산 방식"}),mRow,
+  $("div",{style:"font-size:11.5px;font-weight:700;color:var(--sub)",textContent:"아이콘"}),eRow,
+  $("div",{style:"font-size:11.5px;font-weight:700;color:var(--sub)",textContent:"색상"}),cRow,
+  fld("메모",clr(memo)),pinCk,
+  fbtns(x?"저장":"추가")
+ );
+}
+
 applyRoute();
 init();
 })();
